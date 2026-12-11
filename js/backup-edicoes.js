@@ -20,7 +20,8 @@
       const f = inp.files && inp.files[0]; if (!f) return;
       const rd = new FileReader();
       rd.onload = () => {
-        let j; try { j = JSON.parse(rd.result); } catch (e) { return msg('Arquivo inválido.'); }
+        let j; if (String(rd.result).length > 20 * 1024 * 1024) return msg('Arquivo grande demais.');
+        try { j = JSON.parse(rd.result, (k, v) => (k === '__proto__' || k === 'constructor' || k === 'prototype') ? undefined : (typeof v === 'string' ? v.replace(/[<>]/g, '') : v)); } catch (e) { return msg('Arquivo inválido.'); }
         const novo = j && j.customs && typeof j.customs === 'object' ? j.customs : null;
         if (!novo || !Object.keys(novo).length) return msg('Este arquivo não tem edições.');
         let atual = {}; try { atual = JSON.parse(localStorage.getItem(CHAVE) || '{}') || {}; } catch (e) {}

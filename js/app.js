@@ -668,7 +668,7 @@ const nome=()=>{let n;for(let i=0;i<25;i++){n=Math.random()<.13?pick(APELIDOS):p
 
 const arred=v=>Math.round(v/10)*10;
 
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function dinheiro(mil){
   if(typeof mil === 'string'){
@@ -1115,7 +1115,7 @@ function sanitizarJogadoresEmprestados() {
 const estaPoupado=p=>!!(p&&p.poupado>0);
 /* dentro da tela/partida da Seleção, estar convocado NÃO torna o jogador indisponível (ele é justamente quem joga) */
 const _noContextoSel=()=>!!((typeof window.selTaticaAtiva==='function'&&window.selTaticaAtiva())||(typeof window.selPreAtivo==='function'&&window.selPreAtivo())||(typeof window.selMotorAtivo==='function'&&window.selMotorAtivo()));
-const disponivel=p=>!(p.susp>0)&&!(p.lesao>0)&&!estaPoupado(p)&&!(p.convocado&&p.convocado.jogos>0&&!_noContextoSel())&&!estaEmprestadoFora(p)&&!(typeof window.selecaoBloqueiaClube==='function'&&window.selecaoBloqueiaClube(p));
+const disponivel=p=>!!p&&!(p.susp>0)&&!(p.lesao>0)&&!estaPoupado(p)&&!(p.convocado&&p.convocado.jogos>0&&!_noContextoSel())&&!estaEmprestadoFora(p)&&!(typeof window.selecaoBloqueiaClube==='function'&&window.selecaoBloqueiaClube(p));
 function pouparJogador(p,jogos){
   if(!p)return;
   p.poupado=Math.max(1,jogos||1);
@@ -2293,7 +2293,7 @@ async function carregarSaveTexto(txt){
 
   try{
     if(typeof txt!=='string'||!txt.trim()||txt.length>20*1024*1024)throw new Error('tamanho');
-    const raw=JSON.parse(txt,(k,v)=>(k==='__proto__'||k==='constructor'||k==='prototype')?undefined:v);
+    const raw=JSON.parse(txt,(k,v)=>(k==='__proto__'||k==='constructor'||k==='prototype')?undefined:(typeof v==='string'?v.replace(/[<>]/g,''):v));   // todo texto do arquivo perde < e > (anti-XSS em qualquer campo, não só nomes)
     let d=raw;
     if(raw&&raw._fvMeta&&raw.data&&typeof raw.data==='object'){
       d=raw.data;
