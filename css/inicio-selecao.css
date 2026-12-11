@@ -1,0 +1,280 @@
+.sh-root [hidden]{display:none!important}
+/* Abas de estatística, fichas de jogador/seleção (v2: tudo clicável) */
+.sh-root .sh-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-width:0}
+.sh-root .sh-grid2>.bloco{min-width:0}
+@media (max-width:900px){.sh-root .sh-grid2{grid-template-columns:1fr}}
+.sh-root .clic{cursor:pointer}
+.sh-root .tabela tr.clic:hover td,.sh-root .grupo tr.clic:hover td{background:var(--panel2)}
+.sh-root .det-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.sh-root .det-head svg,.sh-root .det-head .fl{width:56px;height:38px;border-radius:4px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.sh-root .det-head>div{flex:1;min-width:0}
+.sh-root .det-head h3{font:900 26px/1.1 'Saira Condensed',sans-serif;margin:2px 0}
+.sh-root .det-head small{color:var(--mut);display:block}
+.sh-root .btn-volta{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}
+.sh-root .btn-volta:hover{border-color:var(--gold);color:var(--gold)}
+.sh-root .det-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:12px 0}
+.sh-root .det-stats>div{background:var(--panel2);border-radius:12px;padding:10px 12px;text-align:center}
+.sh-root .det-stats b{display:block;font:900 28px/1 'Saira Condensed',sans-serif}
+.sh-root .det-stats small{color:var(--mut);font-size:12px}
+.sh-root .conv-aviso{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;margin:0 0 12px;background:var(--panel2);border:1px solid var(--line);font-size:13px}
+.sh-root .conv-aviso b{font:800 15px 'Saira Condensed',sans-serif;letter-spacing:.02em}
+.sh-root .conv-aviso span{color:var(--mut)}
+.sh-root .conv-aviso.ativa{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--panel2))}
+.sh-root .sub-h3{margin-top:18px}
+.sh-root .sel-btn{font:700 12px 'Inter Tight',sans-serif;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;white-space:nowrap}
+.sh-root .sel-btn.por{border-color:var(--g);color:#9ee6b8}
+.sh-root .sel-btn.tirar{border-color:var(--warn);color:#ffa3a3}
+.sh-root .jogo>.res{background:transparent!important;padding:0!important;border-radius:0!important;}
+.sh-root .res{background:none;color:var(--ink);border:0;padding:0;border-radius:0;min-width:0;font:800 15px 'Saira Condensed',sans-serif;white-space:nowrap}
+.sh-root .res.v{color:#7ee2a5}.sh-root .res.d{color:#ff8a8a}.sh-root .res.e{color:#c7cbd6}
+.sh-root .bloco>h3{color:var(--ink)}
+/* Cabeçalho próprio da seleção (fica em cima da tela da seleção) */
+/* Menu lateral da seleção: escuro e alinhado (o CSS global do jogo deixava os botões brancos) */
+.sh-root .painel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:10px!important}
+.sh-root .painel .item{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:10px!important;background:var(--panel)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:12px 14px!important;font:700 14px 'Inter Tight',system-ui,sans-serif!important;text-align:left!important;box-shadow:none!important;cursor:pointer;width:100%!important;box-sizing:border-box!important}
+.sh-root .painel .item:hover{border-color:var(--gold)!important;background:var(--panel2)!important}
+.sh-root .painel .item.on{border-color:var(--gold)!important;color:var(--gold)!important;background:color-mix(in srgb,var(--gold) 10%,var(--panel))!important}
+.sh-root .painel .item i{font-style:normal!important;font:800 12px 'Inter Tight',sans-serif!important;color:var(--mut)!important;background:var(--panel2)!important;border-radius:999px!important;padding:2px 8px!important;white-space:nowrap}
+.sh-root .painel .item.on i{color:var(--gold)!important}
+/* na tela própria da seleção, some o cartão de convite/Copa do menu antigo */
+body:has(.sel-full-app) .sel48-topo{display:none!important}
+.sel-full-app{min-height:100vh;background:transparent;width:100%;box-sizing:border-box}
+.sel-full-app .sel-topo{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 22px;background:#ffffff;color:#111;box-shadow:0 4px 18px rgba(0,0,0,.45);border-bottom:3px solid #E8C15A}
+.sel-full-app .sel-topo-b{display:flex;align-items:center;gap:12px;background:none;border:0;padding:4px 6px;cursor:pointer;color:#111;text-align:left;font:inherit}
+.sel-full-app .sel-topo-b.dir{flex-direction:row;border-radius:12px;padding:6px 14px;background:#f3f4f6;border:1px solid #d1d5db}
+.sel-full-app .sel-topo-b.dir:hover{background:#e5e7eb}
+.sel-full-app .sel-topo-b span{display:flex;flex-direction:column;line-height:1.1}
+.sel-full-app .sel-topo-b small{font:700 11px 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6b7280}
+.sel-full-app .sel-topo-b b{font:900 22px/1.1 'Saira Condensed','Inter Tight',sans-serif;color:#111;letter-spacing:.01em}
+.sel-full-app .sel-topo-bandeira svg,.sel-full-app .sel-topo-bandeira .fl{width:52px;height:36px;border-radius:5px;box-shadow:0 0 0 1px rgba(0,0,0,.2);display:block}
+.sel-full-app .sel-topo-b.dir .fm-crest,.sel-full-app .sel-topo-b.dir svg{flex:none}
+/* Tela da seleção ocupa a área toda (sem título de página e sem margens do clube) */
+.sel-full-app.fm-app .v32-pg{display:none!important}
+.sel-full-app.fm-app .fm-main.v32-main{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
+.sel-full-app.fm-app .fm-main .fm-content.v32-content{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
+.sel-full-app .sh-root{margin:0;border-radius:0;min-height:calc(100vh - 90px);padding:0 0 24px}
+.sel-full-app .sh-root .copa-banner,.sel-full-app .sh-root .app{max-width:1400px;margin-left:auto;margin-right:auto}
+/* o CSS global do jogo pinta títulos e números de azul-escuro: força as cores do protótipo */
+.sh-root h2,.sh-root h3,.sh-root h4{color:var(--ink)!important}
+.sh-root small{color:var(--mut)!important}
+.sh-root .ovr{color:var(--ink)!important}
+.sh-root .jogo>.res:not(.v):not(.d):not(.e){color:var(--gold)!important}
+.sh-root .ovr.a{color:#111!important}
+.sh-root .copa-banner small,.sh-root .copa-banner .copa-host{color:var(--gold)!important}
+.sh-root .det-head small{color:var(--mut)!important}
+.sh-root .bloco>h3 small{color:var(--mut)}
+/* legibilidade (v3): o CSS global do jogo escurecia nomes e resultados em tabelas e no calendário */
+.sh-root .tabela td,.sh-root .tabela td b,.sh-root .tabela td span:not(.ovr):not(.tag){color:var(--ink)!important}
+.sh-root .tabela td small,.sh-root .tabela th{color:var(--mut)!important}
+.sh-root .tabela td .tag.ok{color:#9ee6b8!important}
+.sh-root .tabela td .tag:not(.ok){color:#ffa3a3!important}
+.sh-root .jogo b{color:var(--ink)!important}
+.sh-root .jogo small{color:var(--mut)!important}
+.sh-root .jogo .res.v{color:#7ee2a5!important}.sh-root .jogo .res.d{color:#ff8a8a!important}.sh-root .jogo .res.e{color:#c7cbd6!important}
+.sh-root .jogo .res:not(.v):not(.d):not(.e){color:var(--gold)!important}
+.sh-root .conv-aviso b{color:var(--ink)!important}
+.sh-root .grupo td,.sh-root .grupo td b,.sh-root .grupo td span{color:var(--ink)!important}
+.sh-root .grupo th{color:var(--mut)!important}
+.sh-root .grupo tr.eu td{color:#9ee6b8!important}
+/* rolagem (v4): o app do clube trava a página (body e seções com overflow hidden); na tela da seleção a página rola */
+html:has(.sel-full-app):has(body),body:has(.sel-full-app):has(.sel-full-app){overflow:auto!important;height:auto!important;min-height:100%!important;background:#0b0b0d!important}
+div:has(> .sel-full-app){overflow:visible!important;height:auto!important;max-height:none!important;background:#0b0b0d!important}
+/* pré-jogo (Relação Oficial): fundo igual ao do pré-jogo do clube, sem o preto da tela da seleção */
+html:has(.sel-full-app .prejogo-club-title):has(body),body:has(.sel-full-app .prejogo-club-title),div:has(> .sel-full-app):has(.prejogo-club-title){background:transparent!important}
+/* partida ao vivo da seleção: mesma largura do painel de jogo do clube (centralizado, sem ocupar a tela toda) */
+.sel-full-app .v32-jogo{max-width:1280px;margin:0 auto;padding:0 20px;box-sizing:border-box}
+/* partida ao vivo da seleção: mesmo fundo claro da partida do clube (sem o preto da tela da seleção) */
+html:has(.sel-full-app .v32-jogo):has(body),body:has(.sel-full-app .v32-jogo),div:has(> .sel-full-app):has(.v32-jogo){background:#f3f4f7!important}
+.sel-full-app,.sel-full-app .sh-root{overflow:visible!important;height:auto!important;max-height:none!important}
+.sel-full-app .sh-root{background:var(--glow,none),var(--bg)!important}
+/* elenco (v4): cabeçalhos ordenáveis, sem botões de convocar/desconvocar */
+.sh-root th.ord{cursor:pointer;user-select:none}
+.sh-root th.ord:hover{color:var(--gold)!important}
+.sh-root th.ord.on{color:var(--gold)!important}
+.sh-root .tag.fora{background:var(--panel2);color:var(--mut)!important}
+.sh-root tr.fora-l td b{color:var(--mut)!important}
+@media (max-width:600px){
+  .sh-root .duelo{grid-template-columns:1fr;gap:12px;text-align:center;padding:14px}
+  .sh-root .duelo .time{justify-content:center}
+  .sh-root .duelo .time.dir{flex-direction:column}
+  .sh-root .duelo .agenda{order:-1}
+  .sh-root .sel-full-app .sh-topo{padding:8px 12px}
+}
+/* cabeçalho da Copa e trilha (v6): respiro entre o ano, o título e a sede; estados de eliminada e campeã */
+.sh-root .copa-banner{gap:18px;margin-bottom:6px}
+.sh-root .copa-banner>div small{display:block;margin-bottom:10px;letter-spacing:.22em}
+.sh-root .copa-banner h2{margin:0;line-height:1.05}
+.sh-root .etapa.eliminado b{color:#ff8a8a!important}
+.sh-root .etapa.eliminado small{color:#ff8a8a!important}
+.sh-root .etapa.campeao b,.sh-root .etapa.campeao small{color:var(--gold)!important}
+.sh-root tr.emp-l td{color:#7d8496!important}
+.sh-root tr.emp-l td b{color:#7d8496!important}
+.sh-root .tag.emp{background:#2a2e38;color:#9aa3b8!important;border:1px dashed #5a6172}
+.sh-root .fl-box{display:inline-flex;align-items:center}
+.sh-root .fl-box .sel-flag{width:56px;height:38px;object-fit:cover;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.sh-root .lf .sel-flag{width:20px;height:14px;object-fit:cover;border-radius:2px;vertical-align:middle;margin-right:6px}
+/* espaçamento (v5): a tela inicial estava grudada */
+.sh-root .trilha{margin-bottom:22px}
+.sh-root .duelo{margin-bottom:22px}
+.sh-root h3.sub-h3,.sh-root .bloco>h3.sub-h3{margin:26px 0 12px!important}
+.sh-root .bloco{padding:20px 22px}
+.sh-root .bloco>h3{margin-bottom:14px}
+.sh-root .jogos-lista{gap:10px}
+.sh-root .msg{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 14px;padding:14px 16px;margin-top:10px;border-radius:12px}
+.sh-root .msg>.res{grid-row:1 / span 2;grid-column:2;font:900 16px 'Saira Condensed',sans-serif;min-width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.06)}
+.sh-root .msg>.res{display:none!important}
+.sh-root .msg>.res.v{background:rgba(126,226,165,.16)!important;color:#7ee2a5!important;border:0!important;box-shadow:none!important;padding:0!important}
+.sh-root .msg>.res.d{background:rgba(255,138,138,.16)!important;color:#ff8a8a!important;border:0!important;box-shadow:none!important;padding:0!important}
+.sh-root .msg>.res.e{background:rgba(199,203,214,.14)!important;color:#c7cbd6!important;border:0!important;box-shadow:none!important;padding:0!important}
+.sh-root .bloco>h3{margin:0 0 26px!important}
+.sh-root .bloco>h3+.msg,.sh-root .bloco>h3+.jogos-lista{margin-top:0}
+.sh-root .msg small{margin-bottom:0}
+.sh-root .msg{font-weight:700}
+/* convocados: barra de progresso */
+.sh-root .prog-conv{display:flex;align-items:center;gap:14px;margin:0 0 14px;font-size:13px;color:var(--mut)}
+.sh-root .prog-conv span{white-space:nowrap;font-weight:700;color:var(--ink)!important}
+.sh-root .prog-barra{flex:1;height:10px;border-radius:999px;background:var(--panel2);overflow:hidden;border:1px solid var(--line)}
+.sh-root .prog-barra i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),#f5d98a)}
+/* classificação: um bloco por grupo */
+.sh-root .grupo-bloco{margin-bottom:18px}
+.sh-root .grupo-bloco:last-child{margin-bottom:0}
+.sh-root h4.grupo-tit{font:900 15px 'Saira Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)!important;margin:4px 0 6px}.sh-root .det-sub{font:800 15px 'Saira Condensed',sans-serif;margin:16px 0 8px;letter-spacing:.02em}
+/* FootVR · Início do modo SELEÇÃO — desenho do protótipo aprovado (prototipos/selecao-b.html).
+   Tudo escopado em .sh-root para não afetar o resto do jogo.
+   Para desligar: remover a linha do index.html que carrega este arquivo. */
+.sh-root{--bg:#0b0b0d;--panel:#16161b;--panel2:#1f1f26;--line:#2c2c36;--ink:#eef1f6;--mut:#8b93a7;--g:#1fa653;--gold:#E8C15A;--warn:#f05252;
+  position:relative;isolation:isolate;overflow:hidden;background:var(--glow,none),var(--bg);color:var(--ink);border-radius:16px;
+  font:500 14px/1.4 'Inter Tight',system-ui,sans-serif;padding-bottom:24px;margin:0 0 12px}
+.sh-root *{box-sizing:border-box}
+.sh-root h2,.sh-root h3{font-family:'Saira Condensed','Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0}
+/* Temas por Copa */
+.sh-root.copa-2026{--bg:#0b0b0d;--panel:#16161b;--panel2:#1f1f26;--line:#2c2c36;--gold:#E8C15A;--glow:radial-gradient(900px 420px at 80% -10%,rgba(232,193,90,.13),transparent 70%)}
+.sh-root.copa-2022{--bg:#2a0911;--panel:#3a0e1b;--panel2:#4b1526;--line:#5e2232;--gold:#F4E7CF;--glow:radial-gradient(900px 420px at 20% -10%,rgba(244,231,207,.12),transparent 70%)}
+.sh-root.copa-2018{--bg:#0a0e22;--panel:#121a3b;--panel2:#1a2652;--line:#2c3c74;--gold:#F0C24B;--glow:radial-gradient(900px 420px at 50% -15%,rgba(214,38,46,.22),transparent 70%)}
+.sh-root.copa-amistoso{--bg:#0d1412;--panel:#141d1a;--panel2:#1a2723;--line:#24362f;--gold:#9fd8b5;--glow:radial-gradient(900px 420px at 20% -10%,rgba(159,216,181,.10),transparent 70%)}
+/* Arte de fundo (SVG próprio, sem logos oficiais) */
+.sh-root::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--arte) center top/cover no-repeat}
+.sh-root::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,transparent 60%,var(--bg) 100%);opacity:.6}
+.sh-root.copa-2026{--arte:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'><defs><pattern id='q' width='40' height='40' patternUnits='userSpaceOnUse'><path d='M40 0H0V40' fill='none' stroke='%23E8C15A' stroke-opacity='.08'/></pattern><radialGradient id='r' cx='.82' cy='.28' r='.55'><stop offset='0' stop-color='%23E8C15A' stop-opacity='.22'/><stop offset='1' stop-color='%23E8C15A' stop-opacity='0'/></radialGradient></defs><rect width='1600' height='900' fill='%230b0b0d'/><rect width='1600' height='900' fill='url(%23q)'/><rect width='1600' height='900' fill='url(%23r)'/><g stroke='%23E8C15A' stroke-opacity='.08' stroke-width='2'><path d='M800 900L0 260M800 900L300 0M800 900L1000 0M800 900L1600 260M800 900L1600 700M800 900L0 700'/></g><g fill='none' stroke='%23E8C15A' stroke-width='9' stroke-opacity='.55' transform='translate(1290 200) scale(1.6)'><path d='M-170 0H170L150 150Q130 240 0 260Q-130 240 -150 150Z'/><path d='M-170 30Q-262 40-252 112Q-242 172-128 172'/><path d='M170 30Q262 40 252 112Q242 172 128 172'/><rect x='-28' y='260' width='56' height='170'/><rect x='-130' y='430' width='260' height='34'/><rect x='-160' y='464' width='320' height='24'/></g></svg>")}
+.sh-root.copa-2022{--arte:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'><defs><pattern id='d' width='80' height='80' patternUnits='userSpaceOnUse'><path d='M40 0L80 40L40 80L0 40Z' fill='none' stroke='%23F4E7CF' stroke-opacity='.09' stroke-width='2'/></pattern></defs><rect width='1600' height='900' fill='%232a0911'/><rect width='1600' height='900' fill='url(%23d)'/><circle cx='1260' cy='230' r='170' fill='%23F4E7CF' fill-opacity='.10'/><circle cx='1300' cy='205' r='150' fill='%232a0911' fill-opacity='.9'/><g fill='none' stroke='%23F4E7CF' stroke-width='3' stroke-opacity='.16'><path d='M0 700Q200 600 400 700T800 700T1200 700T1600 700'/><path d='M0 770Q200 670 400 770T800 770T1200 770T1600 770'/><path d='M0 840Q200 740 400 840T800 840T1200 840T1600 840'/></g></svg>")}
+.sh-root.copa-2018{--arte:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'><defs><pattern id='a' width='200' height='160' patternUnits='userSpaceOnUse'><path d='M10 160V80Q10 10 60 10Q110 10 110 80V160' fill='none' stroke='%23D6262E' stroke-opacity='.25' stroke-width='3'/><path d='M120 160V90Q120 40 150 40Q180 40 180 90V160' fill='none' stroke='%23F0C24B' stroke-opacity='.16' stroke-width='3'/></pattern></defs><rect width='1600' height='900' fill='%230a0e22'/><rect width='1600' height='900' fill='url(%23a)'/><g fill='none' stroke-width='3'><circle cx='800' cy='-40' r='520' stroke='%23F0C24B' stroke-opacity='.14'/><circle cx='800' cy='-40' r='440' stroke='%23D6262E' stroke-opacity='.18'/><circle cx='800' cy='-40' r='360' stroke='%23F0C24B' stroke-opacity='.10'/></g></svg>")}
+.sh-root.copa-amistoso{--arte:none}
+.sh-root>*{position:relative;z-index:1}
+
+/* Faixa de título */
+.sh-root .copa-banner{max-width:1600px;margin:0 auto;padding:18px 24px 0;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sh-root .copa-banner small{display:block;font:800 18px 'Saira Condensed',sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--ink);opacity:.85}
+.sh-root .copa-banner h2{font:900 120px/.82 'Saira Condensed',sans-serif;color:var(--gold);letter-spacing:.01em;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+.sh-root .copa-host{font:800 22px 'Saira Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--ink);border-top:3px solid var(--gold);padding-top:8px;margin:0 0 10px}
+
+/* Grade principal */
+.sh-root .app{display:grid;grid-template-columns:230px minmax(0,1fr) 300px;gap:18px;max-width:1600px;margin:0 auto;padding:18px 24px 10px}
+.sh-root .painel{position:sticky;top:12px;align-self:start;display:grid;gap:6px}
+.sh-root .painel .item{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-weight:600}
+.sh-root .painel .item{cursor:pointer;transition:border-color .15s,color .15s,transform .15s}
+.sh-root .painel .item:hover{border-color:var(--gold);transform:translateX(3px)}
+.sh-root .painel .item.on{border-color:var(--gold);color:var(--gold)}
+.sh-root .tabela tr:not(:first-child):hover td,.sh-root .grupo tr:not(:first-child):hover td{background:var(--panel2);cursor:pointer}
+.sh-root .jogo{cursor:pointer;transition:background .15s,transform .15s}
+.sh-root .jogo:hover{background:color-mix(in srgb,var(--gold) 14%,var(--panel2));transform:translateX(2px)}
+.sh-root .bloco{scroll-margin-top:12px}
+.sh-root .painel .item i{font-style:normal;background:var(--panel2);border-radius:999px;padding:1px 9px;font-size:12px;color:var(--mut)}
+.sh-root .bloco{background:color-mix(in srgb,var(--panel) 80%,transparent);border:1px solid var(--line);border-radius:16px;padding:16px 18px;overflow-x:auto;min-width:0}
+.sh-root .bloco>h3{font-size:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sh-root .bloco>h3 small{font:600 12px 'Inter Tight',sans-serif;color:var(--mut);text-transform:none;letter-spacing:0}
+.sh-root .col{display:grid;gap:18px;align-content:start;min-width:0}
+.sh-root .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+/* Trilha */
+.sh-root .trilha{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;margin:4px 0 14px}
+.sh-root .etapa{text-align:center;position:relative;padding-top:26px}
+.sh-root .etapa::before{content:"";position:absolute;top:8px;left:50%;width:100%;height:4px;background:var(--line)}
+.sh-root .etapa:last-child::before{display:none}
+.sh-root .etapa::after{content:"";position:absolute;top:0;left:50%;margin-left:-8px;width:16px;height:16px;border-radius:50%;background:var(--line);border:3px solid var(--panel)}
+.sh-root .etapa.feito::before,.sh-root .etapa.feito::after{background:var(--g)}
+.sh-root .etapa.atual::after{background:var(--gold);box-shadow:0 0 0 5px rgba(255,196,0,.18)}
+.sh-root .etapa.atual::before{background:linear-gradient(90deg,var(--g) 50%,var(--line) 50%)}
+.sh-root .etapa b{display:block;font:800 15px 'Saira Condensed',sans-serif;text-transform:uppercase}
+.sh-root .etapa small{color:var(--mut);font-size:12px}
+.sh-root .etapa.atual b{color:var(--gold)}
+
+/* Duelo */
+.sh-root .duelo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px}
+.sh-root .time{display:flex;align-items:center;gap:14px;min-width:0}
+.sh-root .time.dir{justify-content:flex-end;text-align:right}
+.sh-root .time b{font:900 30px/1 'Saira Condensed',sans-serif;text-transform:uppercase;display:block;overflow-wrap:break-word}
+.sh-root .time small{color:var(--mut);font-size:12px}
+.sh-root .agenda{text-align:center;padding:0 10px}
+.sh-root .agenda b{display:block;font:900 40px/1 'Saira Condensed',sans-serif;color:var(--gold)}
+.sh-root .agenda small{color:var(--mut)}
+.sh-root .fl{display:block;width:64px;height:43px;border-radius:5px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.sh-root .fl-h{display:block;width:40px;height:27px;border-radius:4px;flex:none}
+.sh-root .lf{display:inline-flex;align-items:center;gap:8px}
+.sh-root .lf svg{width:22px;height:15px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+
+/* Tabelas */
+.sh-root .tabela,.sh-root .grupo{width:100%;border-collapse:collapse;font-size:13px}
+.sh-root .tabela th,.sh-root .grupo th{color:var(--mut);font-weight:600;text-align:left;padding:8px 6px;font-size:12px;border-bottom:1px solid var(--line)}
+.sh-root .tabela td,.sh-root .grupo td{padding:9px 6px;border-bottom:1px solid var(--line)}
+.sh-root .grupo th,.sh-root .grupo td{text-align:right}
+.sh-root .grupo th:nth-child(2),.sh-root .grupo td:nth-child(2){text-align:left;font-weight:600}
+.sh-root .grupo tr.eu td{color:var(--gold);font-weight:800}
+/* Todas as tabelas de grupo com as mesmas colunas (a seleção fica na largura restante) */
+.sh-root .grupo{table-layout:fixed}
+.sh-root .grupo th:nth-child(1),.sh-root .grupo td:nth-child(1){width:36px}
+.sh-root .grupo th:nth-child(n+3),.sh-root .grupo td:nth-child(n+3){width:50px}
+.sh-root .grupo td:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-root .ovr{display:inline-grid;place-items:center;min-width:38px;height:28px;padding:0 6px;border-radius:7px;font:900 16px 'Saira Condensed',sans-serif;background:var(--panel2)}
+.sh-root .ovr.a{background:var(--gold);color:#111}
+.sh-root .tag{font-size:11px;padding:2px 8px;border-radius:999px;background:#3a1d20;color:#ffa3a3;font-weight:700;white-space:nowrap}
+.sh-root .tag.ok{background:#15311f;color:#9ee6b8}
+
+/* Listas */
+.sh-root .jogos-lista{display:grid;gap:8px}
+.sh-root .jogo{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--panel2);font-size:13px}
+.sh-root .jogo b{display:block}
+.sh-root .jogo small{color:var(--mut)}
+.sh-root .res{font:800 15px 'Saira Condensed',sans-serif;white-space:nowrap}
+.sh-root .res.v{color:#7ee2a5}.sh-root .res.d{color:#ff8a8a}.sh-root .res.e{color:#c7cbd6}
+.sh-root .msg{padding:10px 12px;border-radius:10px;background:var(--panel2);border-left:3px solid var(--g);font-size:13px;margin-top:8px}
+.sh-root .msg small{color:var(--mut);display:block;font-size:11px;font-weight:700;letter-spacing:.05em}
+.sh-root .pressao{display:flex;align-items:center;gap:14px}
+.sh-root .pressao b{font:900 44px/1 'Saira Condensed',sans-serif}
+.sh-root .vazio{color:var(--mut);font-size:13px}
+
+@media (max-width:1280px){.sh-root .app{grid-template-columns:1fr}.sh-root .painel{position:static;grid-template-columns:repeat(3,1fr)}.sh-root .lateral{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.sh-root .grid2{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .sh-root .app{padding:12px}
+  .sh-root .copa-banner{padding:14px 12px 0}
+  .sh-root .copa-banner h2{font-size:64px}
+  .sh-root .copa-host{font-size:15px}
+  .sh-root .painel{grid-template-columns:1fr 1fr}
+  .sh-root .lateral{grid-template-columns:1fr}
+  .sh-root .duelo{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:12px;gap:8px}
+  .sh-root .time b{font-size:20px}
+  .sh-root .time small{font-size:11px}
+  .sh-root .time .fl{width:44px;height:30px}
+  .sh-root .agenda b{font-size:28px}
+  .sh-root .trilha{grid-template-columns:1fr 1fr;row-gap:14px}
+  .sh-root .etapa::before,.sh-root .etapa::after{display:none}
+}
+
+/* Celular (iPhone/Android): a tela da seleção empilha tudo e as tabelas rolam na horizontal */
+@media (max-width:640px){
+  .sh-root .sh-grid2{grid-template-columns:1fr}
+  .sh-root .duelo,.duelo{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}
+  .sh-root .duelo .time{justify-content:center}
+  .sh-root .duelo .agenda,.duelo .agenda{text-align:center!important;width:100%}
+  .sh-root .sj-vs{flex-wrap:wrap;justify-content:center;gap:6px}
+  .sh-root .sel-hero{flex-direction:column;align-items:flex-start;gap:12px}
+  .sh-root .sel-hero-r{width:100%;flex-wrap:wrap}
+  .sh-root .sel-hero-r button{flex:1 1 auto}
+  .sh-root .det-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sh-root .conv-aviso{flex-direction:column;align-items:stretch}
+  .sh-root .sj-dia-btns{flex-direction:column}
+  .sh-root .sj-dia-btns button{width:100%}
+  .sh-root .bloco{padding:12px}
+  .sh-root .tabela{display:block;overflow-x:auto;white-space:nowrap}
+  .sh-root h3{font-size:18px}
+}

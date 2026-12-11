@@ -1,0 +1,87 @@
+/* Telas de negociação e de empréstimo (renovação, contratação, jogador emprestado).
+   Só visual: o texto e as ações são os mesmos. Tudo escopado em .modal para não afetar o resto do jogo. */
+
+/* ----- formulário de negociação (renovação e contratação) ----- */
+.modal .neg-form{display:grid;gap:14px;padding:16px;border-radius:14px;background:#F8FAFC;border:1px solid #CBD5E1}
+.modal .neg-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.modal .neg-campos label{display:grid;gap:6px;font-weight:800;font-size:.8rem;color:#0F172A;letter-spacing:.01em}
+.modal .neg-campos input,.modal .neg-campos select{padding:10px 12px;border:1.5px solid #94A3B8;border-radius:10px;font-weight:600;font-size:.95rem;font-family:inherit;background:#fff;color:#0F172A;width:100%;box-sizing:border-box}
+.modal .neg-campos input:focus,.modal .neg-campos select:focus{outline:none;border-color:#0F172A;box-shadow:0 0 0 3px rgba(15,23,42,.12)}
+.modal .resumo-neg{margin:0;padding:10px 12px;border-radius:10px;background:#EEF2FF;color:#1E293B;font-size:.9rem;line-height:1.45}
+.modal .paciencia{font-weight:800;color:#0F172A;display:flex;align-items:center;gap:8px}
+.modal .acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.modal .acoes .btn{padding:11px 16px;border-radius:12px;font-weight:800;border:1.5px solid #334155;background:#fff;color:#0F172A;opacity:1!important;cursor:pointer}
+.modal .acoes .btn:hover{background:#F1F5F9}
+.modal .acoes .btn.cta{background:#0F172A;color:#fff;border-color:#0F172A}
+.modal .acoes .btn.cta:hover{background:#1E293B}
+.modal .acoes .btn.fant{background:#F1F5F9;color:#334155;border-color:#94A3B8;opacity:1!important}
+.modal .neg-form .mudo{color:#334155!important;font-size:.9rem}
+
+/* ----- jogador emprestado: painel de situação ----- */
+.modal[data-acao="fundo-emp"] .sit-neg{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.modal[data-acao="fundo-emp"] .sit-neg>div{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:10px 12px;display:grid;gap:4px}
+.modal[data-acao="fundo-emp"] .sit-neg span{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:#64748B;font-weight:800}
+.modal[data-acao="fundo-emp"] .sit-neg b{font-size:1.05rem;color:#0F172A}
+.modal .nota-conv{margin:0;padding:12px 14px;border-left:4px solid #0F766E;background:#F0FDFA;border-radius:10px;color:#134E4A;font-size:.92rem;line-height:1.45}
+.modal .bolha.emp{background:#F1F5F9;border-radius:14px;padding:12px 14px;color:#0F172A;border:1px solid #E2E8F0;font-size:.95rem;line-height:1.45}
+.modal .bolha.emp small{display:block;font-weight:800;color:#475569;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em;font-size:.72rem}
+
+/* ----- empréstimo: decisão de recall (Garantir minutos / Apelar / Cláusula / Desistir) ----- */
+.fundo-modal .modal.card div[style*="flex-direction:column;gap:10px"]{gap:14px!important;margin-top:18px}
+.fundo-modal .modal.card .btn{display:block;width:100%;box-sizing:border-box;min-height:50px;padding:12px 18px;border-radius:12px;font-weight:800;font-size:.95rem;line-height:1.25;text-align:center;border:1.5px solid #CBD5E1;background:#fff;color:#0F172A;box-shadow:0 1px 2px rgba(15,23,42,.06);cursor:pointer;transition:background .15s,border-color .15s}
+.fundo-modal .modal.card .btn:hover{background:#F1F5F9;border-color:#64748B}
+.fundo-modal .modal.card .btn.fant{background:transparent;border-color:transparent;box-shadow:none;color:#64748B;font-weight:700;min-height:40px}
+.fundo-modal .modal.card .btn.fant:hover{background:#F8FAFC;color:#0F172A}
+.fundo-modal .modal.card .btn.cta{border-width:0;box-shadow:0 6px 16px rgba(220,38,38,.28);font-size:1rem;min-height:54px}
+.fundo-modal .modal.card .btn.cta:hover{filter:brightness(1.06)}
+/* textos do recall: respiro entre o título, o balão da resposta e as ações */
+.fundo-modal .modal.card p{line-height:1.5}
+.fundo-modal .modal.card div[style*="border-left:4px solid"]{padding:14px 16px!important;margin-bottom:6px}
+
+/* ----- recall do empréstimo: cartão de decisão (layout novo) ----- */
+.fundo-modal .rc-card{width:100%;max-width:580px;margin:auto;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 24px 50px rgba(15,23,42,.28);color:#0F172A;font-family:inherit}
+.fundo-modal .rc-head{background:linear-gradient(120deg,var(--rc1,#065F46),color-mix(in srgb,var(--rc1,#065F46) 72%,#000));color:var(--rc-tx,#fff);padding:18px 20px;display:flex;gap:14px;align-items:center}
+.fundo-modal .rc-id{min-width:0;flex:1}
+.fundo-modal .rc-id h4{margin:0;font-size:1.25rem;font-weight:900;text-transform:uppercase;letter-spacing:.02em;color:inherit;line-height:1.1}
+.fundo-modal .rc-id small{display:block;margin-top:5px;font-size:.8rem;opacity:.92;font-weight:500}
+.fundo-modal .rc-papel{font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.fundo-modal .rc-x{width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1rem;font-weight:800;cursor:pointer;display:grid;place-items:center;padding:0;flex:none}
+.fundo-modal .rc-x:hover{background:rgba(255,255,255,.26)}
+.fundo-modal .rc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 20px;background:#F8FAFC;border-bottom:1px solid #E2E8F0}
+.fundo-modal .rc-stats>div{background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:9px 10px;min-width:0}
+.fundo-modal .rc-stats small{display:block;font-size:.66rem;color:#64748B;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.fundo-modal .rc-stats b{display:block;font-size:1.2rem;font-weight:900;margin-top:2px;color:#0F172A}
+.fundo-modal .rc-fala{margin:16px 20px 0;padding:14px 16px;background:#ECFDF5;border-radius:14px;color:#064E3B}
+.fundo-modal .rc-fala small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#047857}
+.fundo-modal .rc-fala p{margin:6px 0 0;font-size:.95rem;line-height:1.55}
+.fundo-modal .rc-tec{margin:10px 20px 0;padding:10px 12px;background:#F1F5F9;border-radius:10px;font-size:.9rem;line-height:1.45;color:#334155}
+.fundo-modal .rc-sec{margin:18px 20px 8px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
+.fundo-modal .rc-acoes{padding:0 20px 20px;display:grid;gap:10px}
+.fundo-modal .rc-acoes .btn.rc-op{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;width:100%;min-height:0;padding:13px 16px;border:1.5px solid #CBD5E1;border-radius:14px;background:#fff;color:#0F172A;box-shadow:none;font-family:inherit;cursor:pointer}
+.fundo-modal .rc-acoes .btn.rc-op:hover{background:#F0FDF4;border-color:#059669}
+.fundo-modal .rc-n{width:30px;height:30px;border-radius:50%;background:#E2E8F0;color:#334155;font-size:.9rem;font-weight:800;display:grid;place-items:center}
+.fundo-modal .rc-txt b{display:block;font-size:.95rem;font-weight:800;color:inherit}
+.fundo-modal .rc-txt small{display:block;margin-top:3px;font-size:.8rem;color:#64748B;font-weight:500;line-height:1.35}
+.fundo-modal .rc-val{font-size:.85rem;font-weight:800;color:#334155;white-space:nowrap;text-align:right}
+.fundo-modal .rc-val s{display:block;text-decoration:none;font-size:.7rem;font-weight:700;color:#94A3B8;margin-top:2px}
+.fundo-modal .rc-acoes .btn.rc-forte{background:#0F172A;border-color:#0F172A;color:#fff}
+.fundo-modal .rc-acoes .btn.rc-forte:hover{background:#1E293B;border-color:#1E293B}
+.fundo-modal .rc-forte .rc-n{background:#DC2626;color:#fff}
+.fundo-modal .rc-forte .rc-txt small{color:#CBD5E1}
+.fundo-modal .rc-forte .rc-val{color:#FCA5A5}
+.fundo-modal .rc-forte .rc-val s{color:#94A3B8}
+.fundo-modal .rc-acoes>.btn:not(.rc-op){display:block;width:100%;padding:13px 16px;border-radius:14px;font-weight:800;font-size:.95rem;text-align:center;border:1.5px solid #CBD5E1;background:#fff;color:#0F172A;cursor:pointer;font-family:inherit}
+.fundo-modal .rc-acoes>.btn.cta:not(.rc-op){background:#0F172A;border-color:#0F172A;color:#fff}
+.fundo-modal .rc-acoes>.btn.fant:not(.rc-op){background:transparent;border-color:transparent;color:#64748B;font-weight:700;box-shadow:none}
+@media (max-width:560px){.fundo-modal .rc-stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ----- forçar as cores do cartão de recall (o tema global usa !important nos botões) ----- */
+.fundo-modal .rc-acoes .btn.rc-op{background:#fff !important;color:#0F172A !important;border:1.5px solid #CBD5E1 !important;border-radius:14px !important;box-shadow:none !important}
+.fundo-modal .rc-acoes .btn.rc-op:hover{background:#F0FDF4 !important;border-color:#059669 !important}
+.fundo-modal .rc-acoes .btn.rc-forte{background:#0F172A !important;border-color:#0F172A !important;color:#fff !important}
+.fundo-modal .rc-acoes .btn.rc-forte:hover{background:#1E293B !important;border-color:#1E293B !important}
+.fundo-modal .rc-forte .rc-txt small{color:#CBD5E1 !important}
+.fundo-modal .rc-forte .rc-val{color:#FCA5A5 !important}
+.fundo-modal .rc-forte .rc-val s{color:#94A3B8 !important}
+.fundo-modal .rc-acoes>.btn.cta:not(.rc-op){background:#0F172A !important;border-color:#0F172A !important;color:#fff !important;box-shadow:none !important;border-radius:14px !important}
+.fundo-modal .rc-acoes>.btn.fant:not(.rc-op){background:transparent !important;border-color:transparent !important;color:#64748B !important;box-shadow:none !important}

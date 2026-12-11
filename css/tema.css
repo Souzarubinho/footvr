@@ -1,0 +1,174 @@
+/* =====================================================================
+   FootVR · v3.2 · TEMA "ESCURO PREMIUM"
+   Carregado por último no index.html. As cores fixas do jogo foram
+   trocadas por variáveis (--sf, --tx, --bd...). Para mudar o visual
+   inteiro, mexa só nas variáveis do :root abaixo.
+   ===================================================================== */
+
+:root{
+  /* superfícies */
+  --fundo:#F3F4F7;      /* v3.3: fundo branco-gelo, a pedido */
+  --sf:#FFFFFF;      /* cartão */
+  --sf2:#F6F7F9;     /* área rebaixada */
+  --sf3:#EEF0F4;     /* chip / hover */
+  --sf4:#E3E6EC;     /* trilho de barra */
+  --sf5:#CDD2DB;
+  /* texto */
+  --tx:#0F172A;
+  --ink:#0F172A;     /* texto forte (títulos, números) */
+  --tx2:#475569;
+  --tx3:#64748B;
+  --tx4:#94A3B8;
+  /* bordas */
+  --bd:rgba(15,23,42,.08);
+  --bd2:rgba(15,23,42,.14);
+  /* estados (fundos translúcidos para combinar com o escuro) */
+  --ok-bg:rgba(34,197,94,.13);   --ok-tx:#15803D;   --ok-bd:rgba(74,222,128,.32);
+  --warn-bg:rgba(234,179,8,.13); --warn-tx:#B45309; --warn-bd:rgba(251,191,36,.32);
+  --info-bg:rgba(59,130,246,.15);--info-tx:#1D4ED8; --info-bd:rgba(96,165,250,.34);
+  --bad-bg:rgba(239,68,68,.14);  --bad-tx:#DC2626;  --bad-bd:rgba(248,113,113,.34);
+  --roxo-bg:rgba(168,85,247,.15);
+  --marca-tx:#BE123C;
+  /* acabamento */
+  --raio:16px;
+  --raio-s:10px;
+  --sombra-card:0 1px 2px rgba(15,23,42,.05), 0 10px 28px -14px rgba(15,23,42,.22);
+  --fonte:'Inter Tight','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --fonte-num:'Saira Condensed','Barlow Condensed',sans-serif;
+  /* variáveis antigas do jogo, alinhadas à nova paleta */
+  --bg:var(--fundo); --bg2:#FFFFFF; --bg3:var(--sf3); --txt:var(--tx); --txt2:var(--tx2); --txt3:var(--tx3); --linha:var(--bd);
+  color-scheme:light;
+}
+
+/* ---------- base ---------- */
+html,body{background:var(--fundo) !important;color:var(--tx);}
+body{
+  font-family:var(--fonte) !important;
+  background:
+    radial-gradient(1200px 600px at 0% -10%, color-mix(in srgb, var(--club-c1, #C8102E) 18%, transparent), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(15,23,42,0.034), transparent 60%),
+    var(--fundo) !important;
+  background-attachment:fixed !important;
+}
+::selection{background:color-mix(in srgb, var(--club-c1, #C8102E) 55%, transparent);color:#fff}
+*{scrollbar-color:var(--sf5) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--sf4);border-radius:999px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:var(--sf5);background-clip:padding-box;border:2px solid transparent}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- moldura: barra do topo ---------- */
+.fm-app{background:transparent !important}
+.fm-topbar{
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--club-c1, #C8102E) 70%, #0B1220) 0%, color-mix(in srgb, var(--club-c1, #C8102E) 22%, #0B1220) 38%, rgba(11,18,32,.92) 75%) !important;
+  border-bottom:1px solid var(--bd) !important;
+  box-shadow:0 8px 30px -10px rgba(0,0,0,.7) !important;
+  backdrop-filter:blur(10px);
+}
+.fm-top-club{font-family:var(--fonte-num) !important;letter-spacing:.02em}
+.fm-search-bar{background:rgba(15,23,42,0.081) !important;border:1px solid rgba(15,23,42,0.120) !important;border-radius:999px !important}
+.fm-search-bar input{color:var(--tx) !important;background:transparent !important}
+.fm-search-bar input::placeholder{color:rgba(233,238,247,.55) !important}
+.fm-btn-continue{
+  background:linear-gradient(180deg,#22C55E,#16A34A) !important;color:#fff !important;border:0 !important;
+  border-radius:12px !important;box-shadow:0 8px 20px -6px rgba(34,197,94,.55), inset 0 1px 0 rgba(255,255,255,.25) !important;
+  font-weight:800 !important;letter-spacing:.01em;transition:transform .15s ease, box-shadow .15s ease !important;
+}
+.fm-btn-continue:hover{transform:translateY(-1px);box-shadow:0 12px 26px -6px rgba(34,197,94,.65), inset 0 1px 0 rgba(255,255,255,.25) !important}
+
+/* ---------- moldura: menu lateral ---------- */
+.fm-sidebar{
+  background:linear-gradient(180deg, color-mix(in srgb, var(--club-c1, #C8102E) 10%, #0A101C) 0%, #0A101C 35%, #080D18 100%) !important;
+  border-right:1px solid var(--bd) !important;
+}
+.fm-nav-title{color:var(--tx4) !important;font-size:.68rem !important;letter-spacing:.14em !important;font-weight:800 !important}
+.fm-nav-btn{
+  color:var(--tx2) !important;border-radius:10px !important;position:relative;
+  transition:background .15s ease,color .15s ease !important;font-weight:600 !important;
+}
+.fm-nav-btn:hover{background:rgba(15,23,42,0.057) !important;color:var(--tx) !important}
+.fm-nav-btn.active,.fm-nav-btn[aria-current="page"],.fm-nav-btn.on,.fm-nav-btn.ativo{
+  background:linear-gradient(90deg, color-mix(in srgb, var(--club-c1, #C8102E) 32%, transparent), rgba(15,23,42,0.034)) !important;
+  color:var(--ink) !important;
+}
+.fm-nav-btn.active::before,.fm-nav-btn[aria-current="page"]::before,.fm-nav-btn.on::before,.fm-nav-btn.ativo::before{
+  content:"";position:absolute;left:-6px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--club-c1, #C8102E);
+  box-shadow:0 0 12px var(--club-c1, #C8102E);
+}
+.fm-nav-btn-sec{background:var(--sf3) !important;color:var(--tx) !important;border:1px solid var(--bd) !important;border-radius:10px !important}
+
+/* ---------- área principal e abas ---------- */
+.fm-main,.fm-body,.conteudo{background:transparent !important}
+.fm-subnav-tabs,.fm-subnav-contextual{background:rgba(10,16,28,.7) !important;border-bottom:1px solid var(--bd) !important;backdrop-filter:blur(8px)}
+.fm-tab{color:var(--tx3) !important;font-weight:700 !important}
+.fm-tab:hover{color:var(--tx) !important}
+.fm-tab.active,.fm-tab.on,.fm-tab[aria-selected="true"]{color:var(--ink) !important;border-bottom-color:var(--club-c1, #C8102E) !important}
+
+/* ---------- cartões ---------- */
+.fm-card,.card,.painel,.fm-campaign-banner,.v31-pend{
+  background:linear-gradient(180deg, rgba(15,23,42,0.029), rgba(15,23,42,0.000) 40%), var(--sf) !important;
+  border:1px solid var(--bd) !important;border-radius:var(--raio) !important;box-shadow:var(--sombra-card) !important;
+}
+.fm-card-title{color:var(--tx) !important;letter-spacing:.08em !important;font-weight:800 !important}
+.fm-card-header{border-bottom-color:var(--bd) !important}
+.fm-card-link{color:var(--info-tx) !important}
+.fm-match-time,.fm-fin-kpi b,.fm-dm-kpi-val{font-family:var(--fonte-num) !important;color:var(--ink) !important}
+
+/* ---------- tabelas ---------- */
+table{color:var(--tx)}
+th{color:var(--tx3) !important;font-weight:700 !important;letter-spacing:.06em;border-color:var(--bd) !important}
+td{border-color:var(--bd) !important}
+tbody tr:hover td{background:rgba(15,23,42,0.029)}
+.fm-table tr.meu td,.fm-table tr.user td,tr.eu td{background:color-mix(in srgb, var(--club-c1, #C8102E) 14%, transparent) !important}
+
+/* ---------- formulários ---------- */
+input[type="text"],input[type="number"],input[type="search"],input:not([type]),select,textarea,.selc{
+  background:var(--sf2) !important;color:var(--tx) !important;border:1px solid var(--bd2) !important;border-radius:var(--raio-s) !important;
+}
+input::placeholder,textarea::placeholder{color:var(--tx4) !important}
+select option{background:#0F1828;color:var(--tx)}
+input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb, var(--club-c1, #C8102E) 70%, #fff) !important;outline-offset:1px}
+
+/* ---------- botões ---------- */
+.btn{border-radius:var(--raio-s) !important;transition:transform .12s ease, filter .12s ease, background .12s ease}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:translateY(1px)}
+.btn.peq:not(.cta){border-color:var(--bd2) !important}
+button[aria-pressed="true"]:not(.v31-chip){box-shadow:0 0 0 1px var(--bd2) inset}
+.seg{background:var(--sf2) !important;border:1px solid var(--bd) !important;border-radius:12px !important}
+
+/* ---------- janelas (modais) ---------- */
+.modal{background:rgba(3,6,12,.72) !important;backdrop-filter:blur(6px)}
+.modal-box{
+  background:linear-gradient(180deg, rgba(15,23,42,0.034), rgba(15,23,42,0.000) 30%), var(--sf) !important;
+  color:var(--tx) !important;border:1px solid var(--bd2) !important;border-radius:20px !important;
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.85) !important;
+}
+#aviso{background:rgba(17,26,43,.96) !important;color:#FFFFFF !important;border:1px solid var(--bd2) !important;
+  border-radius:12px !important;box-shadow:0 18px 40px -12px rgba(0,0,0,.8) !important;backdrop-filter:blur(8px)}
+
+/* ---------- pílulas de forma (V/E/D) ---------- */
+.fm-f-badge{border-radius:6px !important;font-family:var(--fonte-num) !important}
+
+/* ---------- partida ao vivo ---------- */
+.placar-centro{background:#050A12 !important}
+#feed li{border-color:var(--bd) !important}
+
+/* ---------- telas de abertura (menu inicial / nova carreira) ---------- */
+.abertura{background:transparent !important}
+
+/* ---------- reduzir movimento ---------- */
+@media (prefers-reduced-motion: reduce){
+  .btn,.fm-btn-continue,.fm-nav-btn{transition:none !important}
+}
+
+/* v3.19: textos que ficavam brancos sobre o fundo claro */
+.setup-brand-title{color:var(--ink,#0F172A) !important}
+.setup-brand-sub{background:var(--sf3,#EEF1F5) !important;color:var(--tx2,#475569) !important}
+#aviso, #aviso *{color:#FFFFFF !important}
+.setup-header-bar h2{color:var(--ink,#0F172A) !important}
+.setup-header-bar p{color:var(--tx2,#475569) !important}
+.setup-tag{color:#15803d !important}
+.div-tit{color:var(--tx2,#475569) !important}
+html body .setup-header-bar h1, html body .setup-header-bar h2, html body #app .setup-header-bar h2{color:var(--ink,#0F172A) !important;-webkit-text-fill-color:var(--ink,#0F172A) !important}

@@ -1,0 +1,194 @@
+/* =====================================================================
+   FootVR · v4.0 · ESTILO "TRANSMISSÃO DE TV"
+   Camada carregada por último (depois de tema.css e design.css).
+   Mantém o fundo claro, os cartões brancos e as cores do jogo; muda só
+   a "cara" dos elementos: letra condensada de TV em maiúsculas, etiquetas
+   amarelas inclinadas, abas e selos inclinados, botões de transmissão.
+   Tudo fica dentro de .v32-app (a tela inicial e a partida 3D não mudam).
+   ===================================================================== */
+:root{
+  --tv-am:#facc15; --tv-am-tx:#a16207; --tv-ink:#0F172A;
+  --tv-cd:'Barlow Condensed','Saira Condensed','Inter Tight',sans-serif;
+}
+
+/* ---------- títulos ---------- */
+html body .v32-app h1{
+  font-family:var(--tv-cd) !important; font-weight:900 !important; text-transform:uppercase;
+  letter-spacing:.005em !important; line-height:1.02 !important;
+}
+html body .v32-app .v32-hello h1{font-size:2.3rem !important}
+html body .v32-app h2,
+html body .v32-app h3,
+html body .v32-app .fv8-title,
+html body .v32-app .tatica-v2-sec-title,
+html body .v32-app .inbox-v3-group-header{
+  font-family:var(--tv-cd) !important; font-weight:800 !important; text-transform:uppercase; letter-spacing:.01em !important;
+}
+/* título de cartão com barra amarela à esquerda (como os títulos dos painéis do protótipo) */
+html body .v32-app .card-tit > h2,
+html body .v32-app .card-tit > h3,
+html body .v32-app .fv8-title{
+  position:relative; padding-left:12px !important;
+}
+html body .v32-app .card-tit > h2::before,
+html body .v32-app .card-tit > h3::before,
+html body .v32-app .fv8-title::before{
+  content:""; position:absolute; left:0; top:12%; bottom:12%; width:4px; background:var(--tv-ink);
+}
+
+/* ---------- rótulos dos cartões (sem fundo: texto condensado + traço escuro) ---------- */
+html body .v32-app .fm-card-title,
+html body .v32-app .v32-box > h4,
+html body .v32-app .mn-card h4{
+  display:inline-flex !important; align-items:center; gap:8px; background:none !important; color:var(--tv-ink) !important;
+  font:800 .86rem/1.3 var(--tv-cd) !important; letter-spacing:.1em !important; text-transform:uppercase !important;
+  padding:0 !important; margin-bottom:10px !important; border-radius:0 !important;
+}
+html body .v32-app .fm-card-title::before,
+html body .v32-app .v32-box > h4::before,
+html body .v32-app .mn-card h4::before{content:""; width:4px; height:14px; background:var(--tv-ink); flex-shrink:0}
+html body .v32-app .fm-card-title *,
+html body .v32-app .v32-box > h4 *,
+html body .v32-app .mn-card h4 *{color:inherit !important}
+
+/* ---------- abas ---------- */
+html body .v32-app .fm-tab{
+ 
+  font-family:var(--tv-cd) !important; font-weight:800 !important; font-size:.92rem !important;
+  letter-spacing:.06em !important; text-transform:uppercase;
+}
+html body .v32-app .fm-tab.active{background:var(--tv-ink) !important; color:#fff !important; border-color:var(--tv-ink) !important}
+html body .v32-app .v32-mi{
+ 
+  font-family:var(--tv-cd) !important; font-weight:800 !important; font-size:.95rem !important; letter-spacing:.05em; text-transform:uppercase;
+}
+html body .v32-app .v32-mi.on{background:var(--tv-ink) !important; color:#fff !important; }
+html body .v32-app .tatica-v2-seg-btn,
+html body .v32-app .tatica-v2-estilo-btn{font-family:var(--tv-cd) !important; font-weight:800 !important; text-transform:uppercase; letter-spacing:.04em}
+
+/* ---------- botões ---------- */
+html body .v32-app .v32-cta,
+html body .v32-app .fm-btn-continue{
+  font-family:var(--tv-cd) !important; font-weight:800 !important; letter-spacing:.08em !important; text-transform:uppercase;
+}
+/* botões de ação dentro das telas: verde liso, letra normal do jogo, sem brilho em volta */
+html body .v32-app .v32-content .btn.cta,
+html body .v32-app .fm-content .btn.cta{
+  font-family:var(--fonte) !important; font-weight:700 !important; letter-spacing:0 !important; text-transform:none !important;
+  box-shadow:none !important; filter:none !important; border-radius:10px !important;
+  background:#16a34a !important; border:1px solid #16a34a !important; color:#fff !important;
+}
+html body .v32-app .v32-content .btn.cta:hover,
+html body .v32-app .fm-content .btn.cta:hover{background:#15803d !important; border-color:#15803d !important}
+html body .v32-app .v32-content .btn.cta.cx-conf{background:#dc2626 !important; border-color:#dc2626 !important}
+html body .v32-app .v32-cta,
+html body .v32-app .fm-btn-continue{font-size:1.05rem !important}
+
+/* ---------- selos e chips ---------- */
+html body .v32-app .pill,
+html body .v32-app .v31-chip,
+html body .v32-app .fm-conf-badge,
+html body .v32-app .fm-meta-pill,
+html body .v32-app .fm-pos-tag,
+html body .v32-app .tagpos,
+html body .v32-app .mn-chip,
+html body .v32-app .fv8-pill-top,
+html body .v32-app .fv8-tag-pill,
+html body .v32-app .fm-f-badge{
+ 
+  font-family:var(--tv-cd) !important; font-weight:800 !important; letter-spacing:.06em; text-transform:uppercase;
+}
+
+/* ---------- cartões: cantos retos de transmissão ---------- */
+html body .v32-app .fm-card,
+html body .v32-app .v32-box,
+html body .v32-app .card,
+html body .v32-app .fv8-card,
+html body .v32-app .mn-card,
+html body .v32-app .tatica-v2-card,
+html body .v32-app .fm-campaign-banner{border-radius:4px !important}
+
+/* ---------- números e tabelas ---------- */
+html body .v32-app .fm-dm-kpi-val,
+html body .v32-app .fm-fin-kpi b,
+html body .v32-app .v32-ring,
+html body .v32-app .v32-k{font-family:var(--tv-cd) !important}
+html body .v32-app table th,
+html body .v32-app .fm-table th,
+html body .v32-app .tatica-v2-table-head{
+  font-family:var(--tv-cd) !important; font-weight:800 !important; text-transform:uppercase; letter-spacing:.08em !important;
+}
+
+/* ---------- abas internas das telas (Plantel, Táticas, Mercado) ---------- */
+html body .v32-app .tatica-v2-top-tab,
+html body .v32-app .mn-tabs > button,
+html body .v32-app .elenco-bar .seg > button,
+html body .v32-app .acoes .seg > button{
+ 
+  font-family:var(--tv-cd) !important; font-weight:800 !important; letter-spacing:.05em; text-transform:uppercase;
+}
+html body .v32-app .tatica-v2-top-tab.active,
+html body .v32-app .mn-tabs > button.on,
+html body .v32-app .elenco-bar .seg > button.on,
+html body .v32-app .acoes .seg > button.on{background:var(--tv-ink) !important; color:#fff !important; border-color:var(--tv-ink) !important}
+html body .v32-app .tatica-v2-top-tab.active{box-shadow:none !important}
+html body .v32-app .tatica-v2-top-tab.active::after{display:none !important}
+
+/* faixa de setor do Plantel (GOLEIROS, LATERAIS...) */
+html body .v32-app .setor-label{font-family:var(--tv-cd) !important; font-weight:900 !important; font-size:1rem !important; letter-spacing:.1em !important}
+html body .v32-app .setor-label > span:first-child{background:var(--tv-ink); color:#fff !important; padding:2px 12px; display:inline-block; }
+
+/* abas de Competições (país, campeonato, Tabela/Artilheiros) */
+html body .v32-app .cp-l1 > button,
+html body .v32-app .cp-l2 > button,
+html body .v32-app .cp-seg > button{
+ 
+  font-family:var(--tv-cd) !important; font-weight:800 !important; letter-spacing:.04em; text-transform:uppercase;
+}
+html body .v32-app .cp-l1 > button.on,
+html body .v32-app .cp-l2 > button.on,
+html body .v32-app .cp-seg > button.on{background:var(--tv-ink) !important; color:#fff !important; border-color:var(--tv-ink) !important}
+html body .v32-app .cp-l2 > button.on *{color:#fff !important}
+
+/* placar da próxima partida: nome comprido (ex.: Independiente Rivadavia) quebra em 2 linhas em vez de ser cortado */
+html body .v32-app .v32-tv-t b{white-space:normal !important; overflow:visible !important; text-overflow:clip !important; line-height:.92 !important;
+  display:-webkit-box !important; -webkit-line-clamp:2; -webkit-box-orient:vertical}
+html body .v32-app .v32-tv-t b.longo{font-size:2.2rem !important}
+
+/* v4.15: abas da Tática em formato de pílula (redondas) */
+html body .v32-app .tatica-v2-top-tabs, html body .v32-app .tatica-v2-top-nav{gap:6px !important;border-bottom:0 !important}
+html body .v32-app .tatica-v2-top-tab{border-radius:999px !important;padding:8px 18px !important;border:1px solid var(--bd, #E2E8F0) !important;background:#fff !important}
+html body .v32-app .tatica-v2-top-tab:hover{border-color:var(--tv-ink, #0F172A) !important}
+html body .v32-app .tatica-v2-top-tab.active{border-radius:999px !important}
+
+/* v4.17: carta do jogador clara e limpa (antes era escura e com etiquetas por cima) */
+html body .v32-app .v32-plantel .pcard[class][class][class],html body .v32-app .v32-plantel .pcard{background:#fff !important;border:1px solid #E2E8F0 !important;border-top:5px solid var(--tc, #7a1c2e) !important;
+  box-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 24px -18px rgba(15,23,42,.35) !important;color:#0F172A !important;padding:12px 14px 10px !important;border-radius:14px !important}
+html body .v32-app .v32-plantel .pcard[class][class][class]:hover,html body .v32-app .v32-plantel .pcard:hover{transform:translateY(-3px);border-color:#CBD5E1 !important;border-top-color:var(--tc, #7a1c2e) !important;box-shadow:0 14px 28px -16px rgba(15,23,42,.35) !important}
+html body .v32-app .v32-plantel .pcard .topo{color:#64748B !important}
+html body .v32-app .v32-plantel .pcard .ovr{color:#0F172A !important;text-shadow:none !important;font-size:2rem !important}
+html body .v32-app .v32-plantel .pcard.t-ouro .ovr{color:#B7791F !important}
+html body .v32-app .v32-plantel .pcard.t-prata .ovr{color:#475569 !important}
+html body .v32-app .v32-plantel .pcard.t-bronze .ovr{color:#9A5B2E !important}
+html body .v32-app .v32-plantel .pcard .ps{color:#475569 !important;opacity:1 !important;font-size:.68rem !important;margin-top:3px}
+html body .v32-app .v32-plantel .pcard .status{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0 !important;position:static !important}
+html body .v32-app .v32-plantel .pcard .status .pill{position:static !important;font-size:.62rem !important;padding:2px 8px !important;border-radius:999px !important;background:#F1F5F9 !important;color:#475569 !important;border:0 !important}
+html body .v32-app .v32-plantel .pcard .status .pill.emp{background:#dbeafe !important;color:#1d4ed8 !important}
+html body .v32-app .v32-plantel .pcard .status .pill.les,html body .v32-app .v32-plantel .pcard .status .pill.sus{background:#fee2e2 !important;color:#b91c1c !important}
+html body .v32-app .v32-plantel .pcard .cam{filter:drop-shadow(0 6px 8px rgba(15,23,42,.18)) !important;margin:6px 0 2px !important}
+html body .v32-app .v32-plantel .pcard .nm{color:#0F172A !important;margin:4px 0 8px !important}
+html body .v32-app .v32-plantel .pcard .ats{border-top:1px solid #EEF0F4 !important;gap:3px 14px !important}
+html body .v32-app .v32-plantel .pcard .ats *{color:#64748B !important}
+html body .v32-app .v32-plantel .pcard .ats b,html body .v32-app .v32-plantel .pcard .ats strong{color:#0F172A !important}
+html body .v32-app .v32-plantel .pcard .rod{border-top:1px solid #EEF0F4 !important}
+html body .v32-app .v32-plantel .pcard .rod span[title="Gols marcados"]{color:#0F172A !important}
+html body .v32-app .v32-plantel .pcard.emprestado{opacity:1}
+/* "Por posições" e "Cartas" mostravam a mesma coisa: fica só "Por posições" */
+html body .v32-app [data-acao="vis-elenco"][data-v="cartas"]{display:none !important}
+html body .v32-app .v32-plantel .pcard[class][class] .topo,html body .v32-app .v32-plantel .pcard[class][class] .topo *{color:#475569 !important}
+html body .v32-app .v32-plantel .pcard[class][class] .topo .ovr{color:#0F172A !important}
+html body .v32-app .v32-plantel .pcard.t-ouro[class][class] .topo .ovr{color:#B7791F !important}
+html body .v32-app .v32-plantel .pcard.t-prata[class][class] .topo .ovr{color:#475569 !important}
+html body .v32-app .v32-plantel .pcard.t-bronze[class][class] .topo .ovr{color:#9A5B2E !important}
+html body .v32-app .v32-plantel .pcard[class][class] .ps{color:#64748B !important}
+html body .v32-app .v32-plantel .pcard[class][class].fim-contrato::before,html body .v32-app .v32-plantel .pcard[class][class].ultimo-ano::before{background:#ffedd5 !important;color:#9a3412 !important}

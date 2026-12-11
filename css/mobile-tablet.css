@@ -1,0 +1,1166 @@
+/* =====================================================================
+   FootVR · v7.5 · MOBILE & TABLET PRO (iPhone, Android & iPad/Tablets)
+   Carregado SEMPRE como último stylesheet do <head> (via ui.js)
+   para garantir layout limpo, legível e sem cortes em qualquer tela.
+   ===================================================================== */
+
+html, body {
+  max-width: 100vw !important;
+  overflow-x: clip !important;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Respiro inferior em TODAS as telas para que nenhum card/botão fique atrás do selo da Netlify */
+.v32-content, .v32-main {
+  padding-bottom: 100px !important;
+}
+
+button, a, select, input, [role="button"], .tatica-v2-top-tab, .v32-nav {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (pointer: coarse) {
+  button, .btn, .tatica-v2-top-tab, .fv-cl-btns button, .fv-conc-opt, .px-chip, .ng-chip, .v9-in-btn {
+    min-height: 40px;
+  }
+}
+
+/* =====================================================================
+   TABLET & TELAS MÉDIAS (<= 1080px)
+   ===================================================================== */
+@media (max-width: 1080px) {
+  /* Táticas: empilha limpo com campo centralizado */
+  .v32-content .tatica-v2-grid,
+  .tatica-v2-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  .tatica-v2-grid > :nth-child(3) {
+    grid-column: auto !important;
+  }
+  .tatica-v2-grid #campo,
+  .tatica-v2-grid .campo-wrap,
+  .tatica-v2-grid .pitch-wrap {
+    max-width: 460px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100% !important;
+  }
+
+  /* Caixa de Entrada: lista em cima, leitor embaixo ocupando 100% */
+  .ix .inbox-v3-container,
+  .inbox-v3-container,
+  .inbox-v3-layout,
+  .inbox-v3-grid,
+  .inbox-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .ix .inbox-v3-list-pane,
+  .inbox-v3-list-pane,
+  .inbox-v3-list {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 34vh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--bd, #e2e8f0) !important;
+  }
+  .ix .inbox-v3-read-pane,
+  .inbox-v3-read-pane {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Mercado de Transferências (mercado-novo.js) */
+  .mn-lay {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .mn-dir {
+    grid-column: auto !important;
+    position: static !important;
+    grid-template-columns: 1fr !important;
+  }
+  .mn-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+  }
+
+  /* Departamento Médico */
+  .fm-dm-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .fm-dm-main-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+
+  /* Proposta Oficial (proposta-nova.js) */
+  .px-dec {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .px-r, .tx-r {
+    grid-template-columns: 1fr !important;
+    text-align: center !important;
+    gap: 10px !important;
+  }
+  .px-cl, .px-cl.dir, .tx-pc, .tx-pc.dir {
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  /* Auxiliar Técnico */
+  .fv-aux-top {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+  .fv-aux-acts {
+    width: 100% !important;
+    flex-wrap: wrap !important;
+  }
+
+  /* Partida ao Vivo */
+  .v32-jogo .g-partida,
+  .g-partida,
+  .comando-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Modais em tablet */
+  .modal-box, .ng-box, .em-box, .fv-ex-box, .ficha-box {
+    width: min(94vw, 820px) !important;
+    max-width: 94vw !important;
+    max-height: 92dvh !important;
+    overflow-y: auto !important;
+  }
+}
+
+/* =====================================================================
+   TELA INICIAL (ENTRADA) ALINHADA E CENTRALIZADA NO CELULAR (<= 900px)
+   Resolve o desalinhamento de Continuar / Novo Jogo / Jogos Salvos!
+   ===================================================================== */
+@media (max-width: 900px) {
+  .en-capa {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    min-height: 100dvh !important;
+    width: 100% !important;
+    overflow-x: hidden !important;
+  }
+  .en-dir,
+  .en-faixa {
+    display: none !important;
+  }
+  .en-esq {
+    width: 100% !important;
+    max-width: 500px !important;
+    margin: 0 auto !important;
+    padding: max(22px, env(safe-area-inset-top, 22px)) 16px calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+  .en-logo {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    margin: 0 0 18px !important;
+  }
+  .en-tag {
+    align-self: flex-start !important;
+  }
+  .en-tit {
+    font-size: clamp(2rem, 8.5vw, 2.75rem) !important;
+    margin-top: 14px !important;
+    text-align: left !important;
+  }
+  .en-sub {
+    font-size: 0.92rem !important;
+    margin-top: 10px !important;
+    max-width: 100% !important;
+  }
+  .en-cont {
+    margin: 20px 0 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 14px 14px !important;
+    gap: 12px !important;
+    border-radius: 18px !important;
+  }
+  .en-esc {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .en-ct b {
+    font-size: 1.18rem !important;
+  }
+  .en-ct em {
+    font-size: 0.74rem !important;
+  }
+  .en-go {
+    padding: 9px 14px !important;
+    font-size: 0.84rem !important;
+  }
+  .en-ops {
+    margin: 12px 0 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .en-op {
+    padding: 14px 12px !important;
+    border-radius: 16px !important;
+  }
+}
+
+/* =====================================================================
+   PORTAL SHEET NATIVO PARA MENUS MOBILE (iPhone SE/14/16 Pro Max & Android)
+   Renderizado direto em document.body (fora de .v32-menu) -> ZERO corte!
+   ===================================================================== */
+.v32-ms-ov {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483000 !important;
+  background: rgba(15, 23, 42, 0.56) !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  padding: 10px 10px max(12px, env(safe-area-inset-bottom, 12px)) !important;
+}
+.v32-ms-box {
+  width: 100% !important;
+  max-width: 520px !important;
+  max-height: 76dvh !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-radius: 20px !important;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.45) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+.v32-ms-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 14px 16px !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  background: #f8fafc !important;
+}
+.v32-ms-head b {
+  font-size: 0.95rem !important;
+  font-weight: 900 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  color: #0f172a !important;
+}
+.v32-ms-x {
+  width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  border-radius: 50% !important;
+  border: 1px solid #cbd5e1 !important;
+  background: #ffffff !important;
+  color: #334155 !important;
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+  display: grid !important;
+  place-items: center !important;
+  cursor: pointer !important;
+}
+.v32-ms-list {
+  padding: 8px !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+.v32-ms-item {
+  width: 100% !important;
+  min-height: 48px !important;
+  padding: 10px 14px !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  text-align: left !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+  cursor: pointer !important;
+}
+.v32-ms-item:active,
+.v32-ms-item.on {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+.v32-ms-item b {
+  font-size: 0.92rem !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+.v32-ms-item small {
+  font-size: 0.74rem !important;
+  color: #64748b !important;
+  font-weight: 500 !important;
+}
+@media (max-height: 500px) and (max-width: 960px) {
+  .v32-ms-ov {
+    align-items: center !important;
+    padding: 8px max(14px, env(safe-area-inset-right, 14px)) 8px max(14px, env(safe-area-inset-left, 14px)) !important;
+  }
+  .v32-ms-box {
+    max-width: 680px !important;
+    max-height: 88dvh !important;
+    border-radius: 16px !important;
+  }
+  .v32-ms-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .v32-ms-item {
+    min-height: 44px !important;
+    padding: 8px 10px !important;
+  }
+}
+
+/* =====================================================================
+   TOUCH DROPDOWNS & HEADER RESPONSIVO (iPhone / Android / iPad <= 960px)
+   ===================================================================== */
+@media (max-width: 960px), (pointer: coarse) {
+  /* No toque, o dropdown antigo dentro de .v32-menu fica escondido (usa o Portal Sheet nativo!) */
+  .v32-mg .v32-dd,
+  .v32-mg:hover .v32-dd,
+  .v32-mg:focus-within .v32-dd,
+  .v32-mg.open .v32-dd {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+/* =====================================================================
+   CELULARES RETRATO — iPhone & Android em pé (<= 768px)
+   ===================================================================== */
+@media (max-width: 768px) {
+  /* Evita zoom automático chato no iOS ao tocar em campos */
+  input[type="text"], input[type="number"], input[type="search"], select, textarea {
+    font-size: 16px !important;
+  }
+
+  /* Header v4.0 em 2 linhas limpas:
+     Linha 1: Escudo + Ações rápidas (Diretoria, Ajuda, Inbox, ⋯, Avançar)
+     Linha 2: Menu horizontal completo e rolável com o dedo */
+  .v32-nav-top {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 60 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: max(6px, env(safe-area-inset-top, 0px)) 10px 6px !important;
+    background: rgba(255, 255, 255, 0.97) !important;
+    backdrop-filter: none !important;
+  }
+  .v32-brand {
+    order: 1 !important;
+    margin-right: 0 !important;
+    gap: 6px !important;
+    max-width: 34vw !important;
+    min-width: 0 !important;
+    flex-shrink: 0 !important;
+  }
+  .v32-brand .crest-wrap,
+  .v32-brand .crest {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  .v32-brand span {
+    display: none !important;
+  }
+  .v32-nav-dir {
+    order: 2 !important;
+    margin-left: auto !important;
+    gap: 4px !important;
+    flex-wrap: nowrap !important;
+  }
+  .v32c .v32-data {
+    display: none !important;
+  }
+  .v32-ib {
+    width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    font-size: 0.9rem !important;
+  }
+  /* Compacta botões de texto do topo (Diretoria / Ajuda) para caber em 1 única linha em qualquer celular */
+  .v32-nav-dir button[data-fv-dir-top],
+  .v32-nav-dir #fv-btn-ajuda-top,
+  .v32-nav-dir #fv-btn-diretoria-top,
+  .v32-nav-dir #fv-btn-reuniao {
+    padding: 0 7px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    font-size: 0.72rem !important;
+  }
+  .v32c .v32-cta {
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 10px !important;
+    font-size: 0.74rem !important;
+    gap: 4px !important;
+  }
+  .v32-menu {
+    order: 3 !important;
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 4px !important;
+    padding: 5px 0 2px !important;
+    border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+  }
+  .v32-menu::-webkit-scrollbar {
+    display: none;
+  }
+  .v32-mi {
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 11px !important;
+    font-size: 0.82rem !important;
+    flex: 0 0 auto !important;
+  }
+
+  /* Título das telas & conteúdo */
+  .v32-pg {
+    padding: 12px 12px 0 !important;
+  }
+  .v32-pg h1 {
+    font-size: 1.4rem !important;
+  }
+  .v32c .v32-content {
+    padding: 12px 10px calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  html body .v32-app .v32-hello h1 {
+    font-size: 1.55rem !important;
+  }
+  .v32-hello p {
+    font-size: 0.84rem !important;
+  }
+
+  /* Destaque do próximo jogo (.v32-tv) limpo e sem sobreposição no iPhone */
+  .v32-tv {
+    border-radius: 16px !important;
+    min-height: 0 !important;
+  }
+  .v32-tv::before {
+    background: linear-gradient(90deg, var(--cor-h) 0 48%, transparent 50%, var(--cor-a) 52% 100%) !important;
+  }
+  .v32-tv-in {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 14px 10px 12px !important;
+  }
+  .v32-tv-t {
+    flex-direction: column !important;
+    text-align: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+  }
+  .v32-tv-t.r {
+    flex-direction: column-reverse !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+  .v32-tv-t .crest-wrap,
+  .v32-tv-t .crest {
+    width: 46px !important;
+    height: 46px !important;
+  }
+  .v32-tv-t b {
+    font-size: 1.02rem !important;
+    line-height: 1.05 !important;
+    max-width: 112px !important;
+    margin: 0 auto !important;
+  }
+  .v32-tv-t span {
+    font-size: 0.58rem !important;
+    letter-spacing: 0.06em !important;
+  }
+  .v32-tv-bug {
+    padding: 8px 10px !important;
+    border-radius: 12px !important;
+  }
+  .v32-tv-bug .c {
+    font-size: 0.56rem !important;
+  }
+  .v32-tv-bug .hr {
+    font-size: 1.35rem !important;
+  }
+  .v32-tv-bug .d {
+    font-size: 0.62rem !important;
+    white-space: normal !important;
+    max-width: 108px !important;
+  }
+  .v32-tv-pe {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    padding: 10px 12px 12px !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    background: rgba(0, 0, 0, 0.25) !important;
+  }
+  .v32-tv-btn {
+    width: 100% !important;
+    height: 38px !important;
+    justify-content: center !important;
+  }
+
+  /* Hub: exibe Agenda, Artilharia e Notícias empilhados abaixo no celular! */
+  .v32-hubw {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+  .v32-hub {
+    order: 1 !important;
+  }
+  .v32-hubw > .v32-lado {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    order: 2 !important;
+  }
+  .v32-bento,
+  .v32-bento.v32-bento3 {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  .v32-box {
+    padding: 14px !important;
+    border-radius: 14px !important;
+  }
+
+  /* Placar ao vivo compacto no celular */
+  .v32-jogo .placar-faixa {
+    padding: 6px 8px !important;
+    min-height: 76px !important;
+  }
+  .v32-jogo .placar-faixa > .t {
+    padding: 6px 2px !important;
+    gap: 6px !important;
+    flex-direction: column !important;
+    text-align: center !important;
+  }
+  .v32-jogo .placar-faixa > .t.dir {
+    flex-direction: column-reverse !important;
+  }
+  .v32-jogo .placar-faixa > .t .crest-wrap,
+  .v32-jogo .placar-faixa > .t .crest {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .v32-jogo .placar-faixa > .t b {
+    font-size: 0.95rem !important;
+    max-width: 100px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  .v32-jogo .placar-centro {
+    min-width: 96px !important;
+    padding: 6px 10px !important;
+    margin: 0 4px !important;
+  }
+  .v32-jogo #gols {
+    font-size: 1.9rem !important;
+  }
+
+  /* Barra de busca do Mercado no celular */
+  .mn-bar {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  .mn-busca {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Shell legado (visual clássico) */
+  .v32-app {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+    min-height: 100dvh !important;
+  }
+  .v32-main {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Topo compacto estilo app */
+  .v32-top {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 40 !important;
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+    min-height: 54px !important;
+  }
+  .v32-top h1, .v32-top .v32-tit, .v32-top-tit {
+    font-size: 1.05rem !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    min-width: 0 !important;
+  }
+  .v32-data, .v32-prox, .v32-busca {
+    display: none !important;
+  }
+
+  /* Barra inferior estilo App Nativo (ícone + legenda legível!) */
+  .v32-side {
+    position: fixed !important;
+    bottom: 0 !important;
+    top: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    z-index: 60 !important;
+    flex-direction: row !important;
+    padding: 5px 6px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+    border-right: 0 !important;
+    border-top: 1px solid var(--bd, rgba(255,255,255,.12)) !important;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35) !important;
+  }
+  .v32-club, .v32-season, .v32-side-pe, .v32-nav-t {
+    display: none !important;
+  }
+  .v32-nav-wrap {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 4px !important;
+    margin: 0 !important;
+    padding: 0 2px !important;
+    width: 100% !important;
+  }
+  .v32-nav-wrap::-webkit-scrollbar {
+    display: none;
+  }
+  .v32-nav-g {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 4px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  .v32-nav {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    min-width: 62px !important;
+    max-width: 72px !important;
+    padding: 6px 4px !important;
+    border-radius: 10px !important;
+    flex: 0 0 auto !important;
+    text-align: center !important;
+  }
+  .v32-nav-l {
+    display: block !important;
+    font-size: 0.62rem !important;
+    line-height: 1.1 !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 64px !important;
+  }
+  .v32-badge {
+    position: absolute !important;
+    top: 2px !important;
+    right: 6px !important;
+    min-width: 16px !important;
+    height: 16px !important;
+    font-size: 0.6rem !important;
+    padding: 0 4px !important;
+  }
+
+  /* Conteúdo principal com respiro inferior para a barra fixa */
+  .v32-content {
+    padding: 12px 10px calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .v32-content .fm-card,
+  .v32-content .card,
+  .v32-content .painel,
+  .at-card {
+    border-radius: 16px !important;
+    padding: 12px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Abas horizontais roláveis com o dedo (Táticas, Subnav, Transferências) */
+  .tatica-v2-top-tabs,
+  .v32-subnav,
+  .tabs,
+  .abas {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px !important;
+    padding: 6px 10px !important;
+    margin-bottom: 6px !important;
+  }
+  .tatica-v2-top-tabs::-webkit-scrollbar,
+  .v32-subnav::-webkit-scrollbar {
+    display: none;
+  }
+  .tatica-v2-top-tabs > *,
+  .v32-subnav > * {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: 0.78rem !important;
+    padding: 8px 12px !important;
+  }
+
+  /* Hero do Início (Hub) */
+  .v32-hero {
+    padding: 14px 12px !important;
+    border-radius: 18px !important;
+  }
+  .v32-h-top {
+    gap: 6px !important;
+  }
+  .v32-h-comp {
+    font-size: 0.66rem !important;
+    padding: 4px 9px !important;
+  }
+  .v32-h-mid {
+    gap: 8px !important;
+    margin: 12px 0 !important;
+  }
+  .v32-h-team .crest-wrap,
+  .v32-h-team .crest {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .v32-h-team b {
+    font-size: 0.96rem !important;
+    line-height: 1.15 !important;
+  }
+  .v32-h-vs b {
+    font-size: 1.75rem !important;
+  }
+  .v32-h-acoes {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    margin-top: 12px !important;
+  }
+  .v32-h-acoes > button {
+    flex: 1 1 130px !important;
+    height: 42px !important;
+    font-size: 0.86rem !important;
+  }
+
+  /* KPIs & Cards em grid */
+  .v32-kpis,
+  .at-kpi,
+  .fm-dm-kpi-grid,
+  .v32-resumo,
+  .ffm-kpi,
+  .px-k {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .v32-res-dest {
+    grid-column: 1 / -1 !important;
+  }
+  .v32-k {
+    padding: 12px !important;
+    border-radius: 14px !important;
+  }
+  .v32-k b {
+    font-size: 1.45rem !important;
+  }
+
+  /* Grids que viram 1 coluna limpa no celular */
+  .at-g2,
+  .v9-pls,
+  .fv-cl-grid,
+  .fv-conc-grid,
+  .px-op,
+  .px-dec,
+  .mn-grid,
+  .mn-row,
+  .mn-tri,
+  .mn-acts,
+  .ffm-2,
+  .ffm-grid,
+  .ffm-cols,
+  .ffm-tr,
+  .ffm-pf,
+  .ffm-fat,
+  .em-top,
+  .em-cl2,
+  .em-tot,
+  .em-acts,
+  .ng-top,
+  .ng-mid,
+  .ng-cmp,
+  .ng-acts {
+    grid-template-columns: 1fr !important;
+  }
+  .tx-cmp {
+    grid-template-columns: 1fr auto 1fr !important;
+    font-size: 0.72rem !important;
+  }
+  .mn-mini,
+  .ep-grid,
+  .em-ok-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  /* Eventos pessoais na Caixa de Entrada (ideias-v9.js) */
+  .v9-in-wrap {
+    padding: 12px 10px 14px !important;
+    gap: 12px !important;
+  }
+  .v9-in-jog {
+    flex-wrap: wrap !important;
+    padding: 12px !important;
+    gap: 10px !important;
+  }
+  .v9-in-st {
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+  .v9-in-quote, .v9-in-ctx, .v9-in-res {
+    padding: 12px 14px !important;
+  }
+
+  /* Proposta Oficial (proposta-nova.js) */
+  .px-top {
+    padding: 14px 12px !important;
+  }
+  .px-sec {
+    padding: 12px !important;
+  }
+  .px-bar {
+    font-size: 0.68rem !important;
+    height: 28px !important;
+  }
+  .px-sub-tag {
+    font-size: 0.66rem !important;
+    padding: 4px 8px !important;
+  }
+  .px-meta-strip {
+    flex-direction: column !important;
+    gap: 5px !important;
+    font-size: 0.74rem !important;
+  }
+
+  /* Tabelas responsivas com rolagem horizontal suave */
+  .fm-card table,
+  .card table,
+  .fm-table,
+  .at-card table {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap !important;
+  }
+  .fm-table th, .fm-table td {
+    padding: 7px 7px !important;
+    font-size: 0.78rem !important;
+  }
+
+  /* Modais estilo bottom-sheet limpa no celular */
+  .modal, .fv-ex-ov {
+    padding: 6px !important;
+    align-items: flex-end !important;
+  }
+  .modal-box, .ng-box, .em-box, .fv-ex-box, .ficha-box, .ep-cmp-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 92dvh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 18px 18px 10px 10px !important;
+  }
+  .ng-of {
+    border-right: 0 !important;
+    border-bottom: 1px solid #EEF1F5 !important;
+    padding: 14px !important;
+  }
+  .ng-chat {
+    max-height: 220px !important;
+  }
+  .ng-ctl {
+    padding: 14px !important;
+  }
+}
+
+/* =====================================================================
+   CELULARES COMPACTOS (<= 390px — iPhone SE / Androids menores)
+   ===================================================================== */
+@media (max-width: 390px) {
+  .v32-nav {
+    min-width: 56px !important;
+    padding: 5px 2px !important;
+  }
+  .v32-nav-l {
+    font-size: 0.58rem !important;
+  }
+  .v32-h-team .crest-wrap,
+  .v32-h-team .crest {
+    width: 42px !important;
+    height: 42px !important;
+  }
+  .v32-h-team b {
+    font-size: 0.88rem !important;
+  }
+  .v32-h-vs b {
+    font-size: 1.5rem !important;
+  }
+  .mn-mini,
+  .ep-grid,
+  .em-ok-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .fv-aux-acts > button {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
+/* =====================================================================
+   CELULARES DE LADO (PAISAGEM / LANDSCAPE — iPhone & Android)
+   Ex.: iPhone 844×390, 932×430, 667×375
+   Desgruda o cabeçalho fixo para não comer a tela, respeita o notch
+   nas laterais (safe-area) e compacta banners, modais e menus.
+   ===================================================================== */
+@media (max-height: 500px) and (max-width: 960px) {
+  .v32-nav-top {
+    position: relative !important;
+    top: auto !important;
+    height: auto !important;
+    min-height: 46px !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    padding: 5px max(12px, env(safe-area-inset-right, 12px)) 5px max(12px, env(safe-area-inset-left, 12px)) !important;
+    background: #ffffff !important;
+  }
+  .v32-brand {
+    order: 1 !important;
+    margin-right: 4px !important;
+    max-width: none !important;
+    flex-shrink: 0 !important;
+  }
+  .v32-brand span {
+    display: none !important;
+  }
+  .v32-brand .crest-wrap,
+  .v32-brand .crest {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  .v32-menu {
+    order: 2 !important;
+    flex: 1 1 auto !important;
+    width: auto !important;
+    border-top: 0 !important;
+    padding: 0 !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 3px !important;
+  }
+  .v32-menu::-webkit-scrollbar {
+    display: none;
+  }
+  .v32-mi {
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 9px !important;
+    font-size: 0.78rem !important;
+    flex: 0 0 auto !important;
+  }
+  .v32-nav-dir {
+    order: 3 !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+  }
+  .v32c .v32-data {
+    display: none !important;
+  }
+  .v32-ib,
+  .v32-nav-dir button[data-fv-dir-top],
+  .v32-nav-dir #fv-btn-ajuda-top,
+  .v32-nav-dir #fv-btn-diretoria-top {
+    height: 32px !important;
+    min-height: 32px !important;
+    font-size: 0.72rem !important;
+  }
+  .v32-ib {
+    width: 32px !important;
+  }
+  .v32c .v32-cta {
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 11px !important;
+    font-size: 0.76rem !important;
+  }
+  .v32-mg.open .v32-dd {
+    top: 52px !important;
+    left: max(14px, env(safe-area-inset-left, 14px)) !important;
+    right: max(14px, env(safe-area-inset-right, 14px)) !important;
+    max-height: 78dvh !important;
+  }
+
+  /* Conteúdo respeitando o notch / Dynamic Island nas laterais */
+  .v32-pg,
+  .v32c .v32-subnav,
+  .v32c .v32-content {
+    padding-left: max(14px, env(safe-area-inset-left, 14px)) !important;
+    padding-right: max(14px, env(safe-area-inset-right, 14px)) !important;
+  }
+  .v32c .v32-content {
+    padding-top: 10px !important;
+    padding-bottom: 64px !important;
+  }
+  html body .v32-app .v32-hello h1 {
+    font-size: 1.3rem !important;
+  }
+  .v32-hello p {
+    font-size: 0.8rem !important;
+    margin-top: 2px !important;
+  }
+
+  /* Destaque do jogo super compacto em paisagem */
+  .v32-tv {
+    min-height: 112px !important;
+    border-radius: 14px !important;
+  }
+  .v32-tv-in {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    padding: 12px 16px 8px !important;
+    gap: 10px !important;
+  }
+  .v32-tv-t {
+    flex-direction: row !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+  }
+  .v32-tv-t.r {
+    flex-direction: row !important;
+    text-align: right !important;
+    justify-content: flex-end !important;
+  }
+  .v32-tv-t .crest-wrap,
+  .v32-tv-t .crest {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  .v32-tv-t b {
+    font-size: 1.25rem !important;
+    max-width: none !important;
+  }
+  .v32-tv-bug {
+    padding: 6px 12px !important;
+  }
+  .v32-tv-bug .hr {
+    font-size: 1.4rem !important;
+  }
+  .v32-tv-pe {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    padding: 6px 16px 10px !important;
+    flex-wrap: nowrap !important;
+    background: rgba(0, 0, 0, 0.22) !important;
+  }
+  .v32-tv-btn {
+    width: auto !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 14px !important;
+    font-size: 0.76rem !important;
+  }
+
+  /* Cards em grid aproveitando a largura horizontal */
+  .v32-bento,
+  .v32-bento.v32-bento3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .v32-box {
+    padding: 12px !important;
+  }
+  .v32-hubw {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  .v32-hubw > .v32-lado {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  /* Modais centralizados e compactos em paisagem */
+  .modal, .fv-ex-ov {
+    align-items: center !important;
+    padding: 6px max(12px, env(safe-area-inset-right, 12px)) 6px max(12px, env(safe-area-inset-left, 12px)) !important;
+  }
+  .modal-box, .ng-box, .em-box, .fv-ex-box, .ficha-box, .ep-cmp-box {
+    max-height: 94dvh !important;
+    border-radius: 14px !important;
+  }
+}
