@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>FootVR · Painel Admin</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --sf: #111827;
+      --sf2: #1e293b;
+      --bd: rgba(148, 163, 184, 0.16);
+      --tx: #f8fafc;
+      --tx2: #94a3b8;
+      --ok: #22c55e;
+      --blue: #38bdf8;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: radial-gradient(900px 420px at 10% -10%, rgba(34, 197, 94, 0.12), transparent 60%), var(--bg);
+      color: var(--tx);
+      min-height: 100dvh;
+    }
+    .gate {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .gate-box {
+      width: 100%;
+      max-width: 380px;
+      background: var(--sf);
+      border: 1px solid var(--bd);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .gate-box h1 { margin: 0 0 6px; font-size: 1.35rem; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+    .gate-box p { margin: 0 0 18px; color: var(--tx2); font-size: 0.88rem; }
+    .gate-box input {
+      width: 100%; height: 44px; border-radius: 12px; border: 1.5px solid var(--bd);
+      background: #0f172a; color: var(--tx); padding: 0 14px; font-size: 16px; outline: none;
+    }
+    .gate-box input:focus { border-color: var(--ok); }
+    .gate-box button {
+      margin-top: 12px; width: 100%; height: 44px; border-radius: 12px; border: 0;
+      background: var(--ok); color: #052e16; font-weight: 900; font-size: 0.95rem; cursor: pointer;
+    }
+    .gate-err { color: #f87171; font-size: 0.82rem; font-weight: 700; min-height: 20px; margin-top: 8px; }
+
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 18px 16px 60px; display: none; }
+    .top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--bd);
+    }
+    .top h1 { margin: 0; font-size: 1.45rem; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+    .top small { display: block; color: var(--tx2); font-size: 0.78rem; margin-top: 2px; }
+    .top-acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--bd);
+      background: var(--sf2); color: var(--tx); font-weight: 700; font-size: 0.82rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    }
+    .btn.ok { background: var(--ok); border-color: var(--ok); color: #052e16; }
+    .btn.bad { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5; }
+
+    .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi { background: var(--sf); border: 1px solid var(--bd); border-radius: 16px; padding: 14px 16px; }
+    .kpi span { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--tx2); font-weight: 800; }
+    .kpi b { display: block; font-size: 1.75rem; font-weight: 900; margin-top: 4px; }
+    .kpi em { display: block; font-style: normal; font-size: 0.74rem; color: var(--tx2); margin-top: 2px; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+    .card { background: var(--sf); border: 1px solid var(--bd); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+    .card h2 { margin: 0 0 12px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--tx2); }
+
+    .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.84rem; }
+    .bar-row b { width: 130px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-track { flex: 1; height: 8px; border-radius: 999px; background: rgba(148, 163, 184, 0.14); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--ok), var(--blue)); }
+
+    .filtros { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .filtros input {
+      flex: 1; min-width: 200px; height: 38px; border-radius: 10px; border: 1px solid var(--bd);
+      background: #0f172a; color: var(--tx); padding: 0 12px; font-size: 15px; outline: none;
+    }
+    .chip {
+      height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--bd);
+      background: transparent; color: var(--tx2); font-weight: 700; font-size: 0.8rem; cursor: pointer;
+    }
+    .chip.on { background: var(--tx); color: #0f172a; border-color: var(--tx); }
+
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th {
+      text-align: left; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--tx2); padding: 10px 8px; border-bottom: 1px solid var(--bd); white-space: nowrap;
+    }
+    td { padding: 11px 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.09); vertical-align: top; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 800; white-space: nowrap;
+    }
+    .pill.on { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .pill.off { background: rgba(148, 163, 184, 0.12); color: #94a3b8; }
+    .pill.slot { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; cursor: pointer; border: 0; }
+    .sub { display: block; color: var(--tx2); font-size: 0.74rem; margin-top: 2px; }
+    .slots-det {
+      margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: #0f172a;
+      border: 1px solid var(--bd); font-size: 0.75rem; display: none;
+    }
+    .slots-det.open { display: block; }
+    .slot-item { padding: 4px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.1); }
+    .slot-item:last-child { border-bottom: 0; }
+    .del-btn {
+      background: transparent; border: 0; color: #64748b; cursor: pointer; font-size: 0.9rem; padding: 4px 6px;
+    }
+    .del-btn:hover { color: #f87171; }
+
+    @media (max-width: 960px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="gate" class="gate">
+    <form id="gate-form" class="gate-box">
+      <h1>🛡️ FootVR Admin</h1>
+      <p>Painel exclusivo para acompanhar jogadores online, clubes, slots e tempo de jogo.</p>
+      <input id="pass-inp" type="password" placeholder="Senha de administrador..." autocomplete="off" autocapitalize="none" required />
+      <div id="gate-err" class="gate-err"></div>
+      <button type="submit">Entrar no Painel</button>
+    </form>
+  </div>
+
+  <div id="app" class="wrap">
+    <header class="top">
+      <div>
+        <h1>⚽ FootVR · Painel de Jogadores</h1>
+        <small id="upd-txt">Carregando dados...</small>
+      </div>
+      <div class="top-acts">
+        <button id="btn-ref" class="btn ok" type="button">🔄 Atualizar</button>
+        <button id="btn-limpar-bots" class="btn" type="button" title="Remove todos os bots e visitantes sem carreira">🧹 Limpar sem carreira</button>
+        <a class="btn" href="/">🎮 Ir para o jogo</a>
+        <button id="btn-sair" class="btn bad" type="button">Sair</button>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="grid2">
+      <div class="card">
+        <h2>🏆 Clubes Mais Escolhidos</h2>
+        <div id="top-clubes"></div>
+      </div>
+      <div class="card">
+        <h2>📱 Dispositivos & Engajamento</h2>
+        <div id="disp-info"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>👥 Jogadores & Carreiras</h2>
+      <div class="filtros">
+        <button class="chip on" data-f="carreira" type="button">🎮 Só Jogadores</button>
+        <button class="chip" data-f="online" type="button">🟢 Online agora</button>
+        <button class="chip" data-f="hoje" type="button">📅 Hoje (24h)</button>
+        <button class="chip" data-f="visitantes" type="button">👀 Visitantes</button>
+        <button class="chip" data-f="bots" type="button">🤖 Bots</button>
+        <button class="chip" data-f="todos" type="button">Todos</button>
+        <input id="busca" type="search" placeholder="Buscar técnico, clube, cidade ou aparelho..." />
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Técnico / Aparelho</th>
+              <th>Carreira Atual</th>
+              <th>Tempo Jogado</th>
+              <th>Slots Salvos</th>
+              <th>Tela / Local</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const KEY = 'footvr_admin_pass';
+      let pass = sessionStorage.getItem(KEY) || '';
+      let dados = null;
+      let filtro = 'carreira';
+      let timer = null;
+
+      const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+      function fmtTempo(seg) {
+        seg = Math.max(0, Math.round(Number(seg) || 0));
+        if (seg < 60) return seg + 's';
+        const m = Math.floor(seg / 60);
+        if (m < 60) return m + ' min';
+        const h = Math.floor(m / 60);
+        const rm = m % 60;
+        return h + 'h ' + (rm ? rm + 'm' : '');
+      }
+
+      function fmtAtras(ts) {
+        if (!ts) return '—';
+        const d = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+        if (d < 60) return 'agora mesmo';
+        if (d < 3600) return 'há ' + Math.floor(d / 60) + ' min';
+        if (d < 86400) return 'há ' + Math.floor(d / 3600) + 'h';
+        return 'há ' + Math.floor(d / 86400) + 'd';
+      }
+
+      async function carregar(senhaTeste) {
+        const s = senhaTeste != null ? senhaTeste : pass;
+        const r = await fetch('https://footvr-manager.netlify.app/api/admin/stats', {
+          headers: { 'x-admin-pass': s },
+          cache: 'no-store',
+        });
+        if (r.status === 401) {
+          sessionStorage.removeItem(KEY);
+          pass = '';
+          throw new Error('Senha incorreta.');
+        }
+        if (!r.ok) {
+          throw new Error('Erro no servidor (' + r.status + ')');
+        }
+        dados = await r.json();
+        pass = s;
+        sessionStorage.setItem(KEY, s);
+        document.getElementById('gate').style.display = 'none';
+        document.getElementById('app').style.display = 'block';
+        renderizar();
+        if (!timer) timer = setInterval(() => { if (pass) carregar().catch(() => {}); }, 30000);
+      }
+
+      function renderizar() {
+        if (!dados) return;
+        const r = dados.resumo;
+        document.getElementById('upd-txt').textContent =
+          'Atualizado às ' + new Date(dados.geradoEm).toLocaleTimeString('pt-BR') + ' · atualização automática a cada 30s';
+
+        document.getElementById('kpis').innerHTML = `
+          <div class="kpi"><span>🟢 Online Agora</span><b style="color:#4ade80">${r.online}</b><em>jogadores humanos ativos</em></div>
+          <div class="kpi"><span>📅 Ativos Hoje</span><b style="color:#38bdf8">${r.hoje}</b><em>humanos nas últimas 24h</em></div>
+          <div class="kpi"><span>👥 Jogadores Reais</span><b>${r.total}</b><em>${r.bots ? r.bots + ' bots filtrados' : '0 bots'}</em></div>
+          <div class="kpi"><span>⏱️ Tempo Médio</span><b style="color:#facc15">${fmtTempo(r.tempoMedioSeg)}</b><em>total: ${fmtTempo(r.tempoTotalSeg)}</em></div>
+          <div class="kpi"><span>📱 Mobile vs PC</span><b>${r.mobile} / ${r.desktop}</b><em>celulares / computadores</em></div>
+        `;
+
+        const maxC = (dados.topClubes[0] && dados.topClubes[0].qtd) || 1;
+        document.getElementById('top-clubes').innerHTML = dados.topClubes.length
+          ? dados.topClubes.map((c) => `
+              <div class="bar-row">
+                <b>${esc(c.clube)}</b>
+                <div class="bar-track"><div class="bar-fill" style="width:${Math.round((c.qtd / maxC) * 100)}%"></div></div>
+                <span>${c.qtd}</span>
+              </div>
+            `).join('')
+          : '<span class="sub">Nenhum clube registrado ainda.</span>';
+
+        const pctMob = r.total ? Math.round((r.mobile / r.total) * 100) : 0;
+        const pctPc = r.total ? 100 - pctMob : 0;
+        document.getElementById('disp-info').innerHTML = `
+          <div class="bar-row"><b>📱 Celular / Tablet</b><div class="bar-track"><div class="bar-fill" style="width:${pctMob}%"></div></div><span>${pctMob}%</span></div>
+          <div class="bar-row"><b>💻 Computador</b><div class="bar-track"><div class="bar-fill" style="width:${pctPc}%"></div></div><span>${pctPc}%</span></div>
+          <p class="sub" style="margin-top:10px">Tempo médio de retenção: <b style="color:#f8fafc">${fmtTempo(r.tempoMedioSeg)}</b> por jogador · Total acumulado: <b style="color:#f8fafc">${fmtTempo(r.tempoTotalSeg)}</b>.</p>
+        `;
+
+        const q = (document.getElementById('busca').value || '').trim().toLowerCase();
+        const now = Date.now();
+        const lista = (dados.players || []).filter((p) => {
+          if (filtro === 'carreira' && !p.temCarreira) return false;
+          if (filtro === 'visitantes' && (p.temCarreira || p.ehBot)) return false;
+          if (filtro === 'bots' && !p.ehBot) return false;
+          if (filtro === 'online' && (!p.online || !p.temCarreira)) return false;
+          if (filtro === 'hoje' && (!p.temCarreira || (now - (p.lastSeen || 0)) > 86400000)) return false;
+          if (q) {
+            const hay = `${p.tecnico} ${p.clube} ${p.liga} ${p.dispositivo} ${p.cidade} ${p.estado} ${p.deviceId}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('tbody').innerHTML = lista.length
+          ? lista.map((p, idx) => {
+              const loc = [p.cidade, p.estado, p.pais].filter(Boolean).join(', ') || '—';
+              const slotsHtml = (p.slots || []).length
+                ? `<button type="button" class="pill slot" onclick="document.getElementById('sl-${idx}').classList.toggle('open')">💾 ${p.slots.length} slot${p.slots.length > 1 ? 's' : ''} ▾</button>
+                   <div id="sl-${idx}" class="slots-det">
+                     ${p.slots.map((s) => `<div class="slot-item"><b>${esc(s.nome)}</b> · ${esc(s.clube)} (${esc(s.tecnico)}) · Temp. ${s.temporada || '—'}</div>`).join('')}
+                   </div>`
+                : '<span class="sub">0 slots</span>';
+              return `<tr>
+                <td>
+                  ${p.online ? '<span class="pill on">● ONLINE</span>' : '<span class="pill off">OFFLINE</span>'}
+                  <span class="sub">${fmtAtras(p.lastSeen)}</span>
+                </td>
+                <td>
+                  <b>${esc(p.tecnico || 'Visitante')}</b> ${p.ehBot ? '<span class="pill off" style="background:rgba(245,158,11,.16);color:#fbbf24;margin-left:4px">🤖 BOT</span>' : '<span class="pill on" style="padding:1px 7px;font-size:.64rem;margin-left:4px">✅ HUMANO</span>'}
+                  <span class="sub">${esc(p.dispositivo)} · #${esc(String(p.deviceId).slice(0, 6))}${p.interacoes ? ' · ' + p.interacoes + ' cliques' : ''}</span>
+                </td>
+                <td>
+                  <b>${esc(p.clube || 'Sem carreira')}</b>
+                  <span class="sub">${p.liga ? esc(p.liga) + (p.posicao ? ' · ' + p.posicao + 'º' : '') : 'Na tela inicial'}${p.temporada ? ' · ' + p.temporada : ''}${p.jogos ? ' · ' + p.jogos + ' jogos' : ''}${p.caixa ? ' · ' + esc(p.caixa) : ''}</span>
+                </td>
+                <td>
+                  <b>${fmtTempo(p.tempoTotalSeg)}</b>
+                  <span class="sub">sessão: ${fmtTempo(p.sessaoSeg)} · ${p.sessoes || 1}x</span>
+                </td>
+                <td>${slotsHtml}</td>
+                <td>
+                  <b>${esc(p.tela || 'capa')}</b>
+                  <span class="sub">${esc(loc)}</span>
+                </td>
+                <td>
+                  <button type="button" class="del-btn" title="Remover registro" onclick="removerJogador('${esc(p.deviceId)}')">🗑️</button>
+                </td>
+              </tr>`;
+            }).join('')
+          : '<tr><td colspan="7" style="text-align:center;padding:24px;color:#94a3b8">Nenhum jogador encontrado com esse filtro ainda.</td></tr>';
+      }
+
+      window.removerJogador = async function (id) {
+        if (!confirm('Remover este registro do painel?')) return;
+        await fetch('https://footvr-manager.netlify.app/api/admin/stats?id=' + encodeURIComponent(id), {
+          method: 'DELETE',
+          headers: { 'x-admin-pass': pass },
+        });
+        carregar();
+      };
+
+      document.getElementById('gate-form').addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const err = document.getElementById('gate-err');
+        err.textContent = 'Verificando...';
+        try {
+          await carregar(document.getElementById('pass-inp').value);
+          err.textContent = '';
+        } catch (e) {
+          err.textContent = e.message || 'Erro ao entrar.';
+        }
+      });
+
+      document.getElementById('btn-ref').addEventListener('click', () => carregar().catch(() => {}));
+      document.getElementById('btn-limpar-bots').addEventListener('click', async () => {
+        if (!confirm('Apagar TODOS os bots e visitantes sem carreira salva? (Jogadores com carreira serão mantidos)')) return;
+        const r = await fetch('https://footvr-manager.netlify.app/api/admin/stats?bots=1', {
+          method: 'DELETE',
+          headers: { 'x-admin-pass': pass },
+        });
+        const j = await r.json().catch(() => ({}));
+        alert('Limpeza concluída: ' + (j.removidos || 0) + ' registros sem carreira removidos!');
+        carregar();
+      });
+      document.getElementById('btn-sair').addEventListener('click', () => {
+        sessionStorage.removeItem(KEY);
+        pass = '';
+        location.reload();
+      });
+      document.querySelectorAll('.chip').forEach((c) => {
+        c.addEventListener('click', () => {
+          document.querySelectorAll('.chip').forEach((x) => x.classList.remove('on'));
+          c.classList.add('on');
+          filtro = c.dataset.f;
+          renderizar();
+        });
+      });
+      document.getElementById('busca').addEventListener('input', renderizar);
+
+      if (pass) {
+        carregar(pass).catch(() => {
+          document.getElementById('gate').style.display = 'flex';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
