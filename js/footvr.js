@@ -26270,6 +26270,15 @@ Diretoria do ${t.name}`}function filtrarConvites(){if(!S||!S.teams)return;(S.ofe
   @media (max-width:900px){
     .fv8-row[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important;gap:4px!important}
   }
+  @media (max-width:560px){
+    /* banner de confronto: Fluminense x Madureira nao pode ser cortado */
+    [style*="grid-template-columns:1fr auto 1fr"]{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;gap:8px!important}
+    [style*="grid-template-columns:1fr auto 1fr"]>div{gap:8px!important;min-width:0;flex-wrap:wrap}
+    [style*="grid-template-columns:1fr auto 1fr"] h2{overflow-wrap:break-word;font-size:.82rem;letter-spacing:0}
+    /* barra de cima durante o jogo */
+    .v32-nav-dir{min-width:0;max-width:100%;flex-wrap:nowrap}
+    .v32-live{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  }
   @media (max-width:420px){
     .v6-semana{grid-template-columns:minmax(0,1fr)!important}
     .fm-content .btn{max-width:100%;white-space:normal}
