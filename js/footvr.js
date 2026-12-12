@@ -22041,6 +22041,8 @@ window.UEFA_2026={ucl:{times:{"Paris Saint-Germain":["Fran\xE7a",1],"Bayern Muni
   .lb-tie{border:1px solid var(--bd,#e5e7eb);border-radius:10px;background:var(--sf,#fff);padding:6px 9px;display:flex;flex-direction:column;gap:4px}.lb-tie.meu{border-color:#16a34a;box-shadow:0 0 0 2px rgba(22,163,74,.15)}
   .lb-jg small{display:block;font-size:.62rem;font-weight:800;color:#64748B;text-transform:uppercase;letter-spacing:.04em}.lb-jg span{display:flex;align-items:center;gap:4px;font-size:.78rem;font-weight:700;color:#0F172A;flex-wrap:wrap}.lb-jg span.eu{color:#15803d}.lb-jg b{font-weight:900;margin:0 2px}
   .lb-soma{border-top:1px solid #EEF0F4;padding-top:4px;font-size:.72rem;color:#475569}.lb-soma b{color:#15803d}
+  /* espa\xE7amento mais folgado nos confrontos (pedido do Rubens): palavras e placar n\xE3o ficam colados */
+  .lb-tie{padding:12px 14px!important;gap:10px!important}.lb-jg small{margin-bottom:4px;letter-spacing:.06em}.lb-jg span{gap:8px!important;font-size:.86rem!important;line-height:1.5;row-gap:2px!important}.lb-jg b{margin:0 8px!important;font-size:.92rem}.lb-soma{padding-top:9px!important;font-size:.78rem!important;line-height:1.55;word-spacing:1px}.lb-soma b{margin-left:2px}
   .lb-unico{display:block;margin:-4px 0 2px;font-size:.68rem;color:var(--tx3,#94a3b8);text-align:center}
   `,document.head.appendChild(css)})();
 ;
