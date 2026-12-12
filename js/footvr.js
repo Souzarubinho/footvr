@@ -3493,7 +3493,7 @@ Vasco;VAS;A;#111111;#FFFFFF;Ray Breno;MEI;26;66;Juventude|fim da temporada 2026`
 
       <div>
 
-        <div class="ovr">${p.ovr} ${est}${seta(p)}</div>
+        <div class="ovr">${p.ovr}${seta(p)}</div>
 
         <div class="ps">${posicoesDe(p).join(" \xB7 ")}</div>
 
