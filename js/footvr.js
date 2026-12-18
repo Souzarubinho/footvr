@@ -21280,6 +21280,11 @@ window.COPA2026_CONVOCADOS={"Rep\xFAblica Tcheca":[["Mat\u011Bj Kov\xE1\u0159","
   .sel-hero-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .sel-sel{display:flex;align-items:center;gap:8px;font-size:.78rem;color:rgba(255,255,255,.75)}
   .sel-sel select{border-radius:10px;padding:6px 10px}
+  /* caixa branca feia: outra regra .sel-sel (selecao-tela.js) deixava o r\xF3tulo com fundo branco e largura total */
+  .sel-hero .sel-hero-r label.sel-sel{width:auto;padding:0;border:0;background:transparent;border-radius:0;font-weight:700;letter-spacing:.02em}
+  .sel-hero .sel-sel select{width:auto;min-width:190px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);font:700 .85rem var(--fonte,system-ui);padding:8px 12px;cursor:pointer;color-scheme:dark}
+  .sel-hero .sel-sel select:hover{background:rgba(255,255,255,.2)}
+  .sel-hero .sel-sel select option{background:#0f172a;color:#fff}
   .sel-tam{display:flex;gap:4px}
   .sel-hero .sel-tam button{background:rgba(255,255,255,.1);color:#fff;border-color:transparent}
   .sel-hero .sel-tam button.on{background:#fff;color:#0f172a}
